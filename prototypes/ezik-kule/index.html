@@ -145,7 +145,7 @@ div#tag .we b{background:#bfe4f7}
 <div id="warn" role="alert" hidden><canvas width="360" height="360"></canvas><strong>BOSS GELİYOR!</strong><span></span></div>
 <div id="faint" hidden><b></b><button class="go" id="rev">Hemen kalk</button><small>Test sürümü: istediğin kadar kullanabilirsin</small></div>
 <link rel="stylesheet" href="ui.css?v=13">
-<script>if(/gemini|galeri/.test(location.search)&&!/[?&]eski/.test(location.search))document.write('<link rel="stylesheet" href="ui-gemini.css?v=13">')</script>
+<script>if(!/[?&]eski/.test(location.search))document.write('<link rel="stylesheet" href="ui-gemini.css?v=13">')</script>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script src="yaratiklar.js?v=8"></script>
@@ -234,7 +234,7 @@ const KITX=[['Çok hızlı yumak atar.','Tek vuruşu hafiftir ama hiç ara verme
 const KO=[5,1,0,2,3,4],unl=()=>{if(ACIK)return KO.length;let n=1;while(n<KO.length&&save.st[n]&1)n++;return n},isOpen=i=>KO.indexOf(i)<unl();
 const klv=i=>(save.kl&&save.kl[i])||1;
 /* ?gemini denemesi: simgeler ui/gemini/i_*.png; m = köşedeki küçük etiket */
-const GEM=/gemini|galeri/.test(location.search)&&!/[?&]eski/.test(location.search),pf=h=>GEM?`<span class="pf">${h}</span>`:h,gi=(n,m='',c='',at='')=>`<svg class="gi ${c}" ${at} viewBox="0 0 52 52" aria-hidden="true"><image href="ui/gemini/i_${n}.png" width="52" height="52"/>${m?`<rect x="${50-m.length*9-6}" y="31" width="${m.length*9+8}" height="20" rx="8" fill="#5a2a22" stroke="#fffeea" stroke-width="2"/><text x="${50-m.length*4.5-2}" y="46.5" font-size="16" font-weight="800" text-anchor="middle" fill="#fffeea" font-family="Baloo 2,sans-serif">${m}</text>`:''}</svg>`;
+const GEM=!/[?&]eski/.test(location.search),pf=h=>GEM?`<span class="pf">${h}</span>`:h,gi=(n,m='',c='',at='')=>`<svg class="gi ${c}" ${at} viewBox="0 0 52 52" aria-hidden="true"><image href="ui/gemini/i_${n}.png" width="52" height="52"/>${m?`<rect x="${50-m.length*9-6}" y="31" width="${m.length*9+8}" height="20" rx="8" fill="#5a2a22" stroke="#fffeea" stroke-width="2"/><text x="${50-m.length*4.5-2}" y="46.5" font-size="16" font-weight="800" text-anchor="middle" fill="#fffeea" font-family="Baloo 2,sans-serif">${m}</text>`:''}</svg>`;
 const ic=(bg,p)=>`<svg viewBox="0 0 52 52"><rect width="52" height="52" rx="14" fill="${bg}"/>${p}</svg>`;
 const yarn=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff3dc"/><path d="M${x-r*.8} ${y}q${r*.8} ${-r} ${r*1.6} 0M${x-r*.7} ${y+r*.4}q${r*.7} ${-r} ${r*1.4} 0" stroke="#f0563f" stroke-width="2" fill="none"/>`;
 const POW=[
