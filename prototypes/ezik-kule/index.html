@@ -331,7 +331,8 @@ const sfx={hit(){play('yumak',1,vr(.15))||(performance.now()-lastHit>50&&(lastHi
 const ortam=q=>{if(SX&&ac&&out)SX.ortam(q)};
 
 let ren;try{ren=T&&new T.WebGLRenderer({canvas:$('c'),antialias:!GUZEL,powerPreference:'high-performance'})}catch(e){}
-if(!ren){$('purse').textContent='3D açılamadı, sayfayı yenile'}else{
+if(!ren){const m=document.createElement('div');m.id='no3d';m.setAttribute('role','alert');m.style.cssText='position:fixed;left:24px;right:24px;top:50%;transform:translateY(-50%);max-width:420px;margin:auto;padding:24px;z-index:999;background:#fff4df;color:#4a2418;border:3px solid #7a3b28;border-radius:16px;text-align:center;font-weight:700;line-height:1.5';
+ m.textContent='3D graphics are blocked on this device. If Lockdown Mode is on, turn it off for this website, then reload the page.';document.body.append(m)}else{
 /* ---------- sahne ---------- */
 /* yumuşak gölge: önce gölgeyi düşürenin uzaklığı bulunur, kenar o kadar yayılır (telefonda sabit genişlik, daha az örnek) */
 if(RICH){const C=T.ShaderChunk,k='shadowmap_pars_fragment',a=C[k].indexOf('#if defined( SHADOWMAP_TYPE_PCF )'),b=C[k].indexOf('#elif defined( SHADOWMAP_TYPE_PCF_SOFT )');
