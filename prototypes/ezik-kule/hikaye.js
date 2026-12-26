@@ -43,7 +43,7 @@ document.head.append(stil);
 /* açılış ekranı: ilk dokunuş sesi açar, sonra hikaye başlar */
 window.EK_BASLA=basla=>{
  const el=document.createElement('div');el.id='basla';
- el.innerHTML='<img src="ikon/ikon-512.png" alt=""><h2>Cat TD</h2><button>Başla</button>';
+ el.innerHTML='<img src="ikon/ikon-512.png" alt=""><h2>Purrtress</h2><button>Başla</button>';
  el.querySelector('button').onclick=()=>{el.remove();basla()};
  document.body.append(el)};
 
