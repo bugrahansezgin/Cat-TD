@@ -298,17 +298,23 @@ const store=()=>{try{localStorage.setItem(SKEY,JSON.stringify(save))}catch(e){}}
 /* ---------- ses ---------- */
 /* ses/ klasöründeki kayıtlar (ElevenLabs). Dosya açılamazsa eski üretilmiş sesler çalar.
    ad:[dosyalar, ses düzeyi, en uzun süre (sn), en sık aralık (sn), en yüksek andan başlasın mı] */
-const SES={miyav:[['aday/mini1','aday/mini2','aday/mini3','aday/mini4','aday/civil2','aday/civil3','aday/civil4','miyav3'],.08,1,.15],cilgin:[['cilgin2'],.15,1.5,.5],pati:[['pati1'],.06,.35,.08,1],yumak:[['yumak2'],.02,.16,.09,1],pop:[['pop1'],.06,.2,.05],balik:[['balik2'],.045,.45,.05],ah:[['aday/mirk2','aday/mirk3','aday/mirk4','aday/miyk1','aday/miyk2'],.08,.45,.3],yuva:[['yuva2'],.09,.6,.15,1],sprey:[['sprey1'],.035,.45,.15],tik:[['tik1'],.05,.2,.04,1],patron:[['patron2'],.12,2.8,1],kazandi:[['kazandi2'],.13,2.4,1],kaybetti:[['kaybetti1'],.1,2.2,1],guc:[['guc1'],.07,.8,.1],tirmala:[['tirmala2'],.06,1.1,.5],bayil:[['bayil2'],.08,1.4,.5]},MUZ={f:'muzik1',v:.15,end:54.857}; /* end: 24 ölçü, döngü burada başa sarar */
+const SES={miyav:[['aday/mini1','aday/mini2','aday/mini3','aday/mini4','aday/civil2','aday/civil3','aday/civil4','miyav3'],.08,1,.15],cilgin:[['cilgin2'],.15,1.5,.5],pati:[['pati1'],.06,.35,.08,1],yumak:[['yumak2'],.02,.16,.09,1],pop:[['pop1'],.06,.2,.05],balik:[['balik2'],.045,.45,.05],ah:[['aday/mirk2','aday/mirk3','aday/mirk4','aday/miyk1','aday/miyk2'],.08,.45,.3],yuva:[['yuva2'],.09,.6,.15,1],sprey:[['sprey1'],.035,.45,.15],tik:[['tik1'],.05,.2,.04,1],patron:[['patron2'],.12,2.8,1],kazandi:[['kazandi2'],.13,2.4,1],kaybetti:[['kaybetti1'],.1,2.2,1],guc:[['guc1'],.07,.8,.1],tirmala:[['tirmala2'],.06,1.1,.5],bayil:[['bayil2'],.08,1.4,.5]},MUZ={menu:{f:'muzik_menu',v:.16,end:28.235},oyun:{f:'muzik_oyun',v:.12,end:24.615}}; /* menü ve bölüm müziği; end: tam ölçü (10 ve 8), döngü burada başa sarar */
 /* ses-dene.html sayfasında seçilenler varsayılanların yerine geçer */
 try{const q=JSON.parse(localStorage.getItem('ezik-kule-ses')||'{}');for(const k of ['ah','miyav']){/* kaldırılan homurdanma eski seçimde kaldıysa yerine yeni sesler */const o=q[k]||[],f=[...o.filter(n=>/^[\w/]+$/.test(n)&&!/homur/.test(n)),...(o.some(n=>/homur/.test(n))?SES[k][0]:[])];if(f.length)SES[k][0]=f}}catch(e){}
-const RAW={},BUF={},lastP={};for(const f of [MUZ.f,...Object.values(SES).flatMap(q=>q[0])])RAW[f]=fetch('ses/'+f+'.mp3').then(q=>q.ok?q.arrayBuffer():null).catch(()=>null);
-let ac,out,muzG,muzK=1;/* hikaye sırasında müzik kısılır */const muzik=k=>{muzK=k;if(muzG){const t=ac.currentTime;muzG.gain.cancelScheduledValues(t);muzG.gain.setTargetAtTime(MUZ.v*k,t,.35)}};const vol=()=>{if(out)out.gain.setTargetAtTime(save.mute?0:1,ac.currentTime,.03)};
+const RAW={},BUF={},lastP={};for(const f of [MUZ.menu.f,MUZ.oyun.f,...Object.values(SES).flatMap(q=>q[0])])RAW[f]=fetch('ses/'+f+'.mp3').then(q=>q.ok?q.arrayBuffer():null).catch(()=>null);
+let ac,out,muzK=1;const muzG={};
+/* menüde menü parçası, bölümde oyun parçası duyulur; geçişte biri kısılırken öbürü açılır */
+const muzAyar=(h=.35)=>{const t=ac.currentTime,sec=G.st=='menu'?'menu':'oyun';for(const k in muzG){const p=muzG[k].gain;p.cancelScheduledValues(t);p.setTargetAtTime(k==sec?MUZ[k].v*muzK:0,t,h)}};
+/* hikaye sırasında müzik kısılır */const muzik=k=>{muzK=k;if(ac)muzAyar()};
+/* parçanın sönümlenen sonunu kesip döngü dikişini yumuşatır: end'den sonraki 0,6 sn başın üstüne eritilir */
+const dikis=(b,end)=>{const sr=b.sampleRate,N=Math.round(end*sr),X=Math.round(.6*sr);if(b.length<N+X)return b;for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c);for(let i=0;i<X;i++){const u=i/X*Math.PI/2;d[i]=d[i]*Math.sin(u)+d[N+i]*Math.cos(u)}}return b};
+const vol=()=>{if(out)out.gain.setTargetAtTime(save.mute?0:1,ac.currentTime,.03)};
 /* kayıtların düzeyi çok farklı: en gür anına göre eşitlenir, baştaki sessizlik atlanır */
 const prep=(b,pk)=>{const d=b.getChannelData(0),w=Math.round(b.sampleRate*.01),e=[];let top=0;for(let i=0;i+w<=d.length;i+=w){let q=0;for(let j=0;j<w;j++){q+=d[i+j]**2;top=Math.max(top,Math.abs(d[i+j]))}e.push(Math.sqrt(q/w))}const m=Math.max(...e)||1,i=pk?e.indexOf(m)-3:e.findIndex(v=>v>m*.12)-1;return{b,at:Math.max(0,i)*.01,g:1/m,top,kesik:!pk&&e[0]>m*.6/* kayıt gür yerden başlıyor: yumuşak girilir */}};
 const wake0=()=>{if(ac){if(ac.state!='running'&&!document.hidden)ac.resume();return}try{ac=new (window.AudioContext||webkitAudioContext)()}catch(e){return}
  const lim=ac.createDynamicsCompressor();lim.connect(ac.destination);out=ac.createGain();out.gain.value=save.mute?0:1;out.connect(lim);ac.resume();
  for(const q of Object.values(SES))for(const f of q[0])RAW[f].then(a=>a&&ac.decodeAudioData(a)).then(b=>{if(b)BUF[f]=prep(b,q[4])}).catch(()=>{});
- RAW[MUZ.f].then(a=>a&&ac.decodeAudioData(a)).then(b=>{if(!b)return;const n=ac.createBufferSource(),g=ac.createGain();n.buffer=b;n.loop=true;n.loopEnd=Math.min(MUZ.end,b.duration);g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(MUZ.v*muzK,ac.currentTime+2);muzG=g;n.connect(g).connect(out);n.start()}).catch(()=>{})};
+ for(const [k,m] of Object.entries(MUZ))RAW[m.f].then(a=>a&&ac.decodeAudioData(a)).then(b=>{if(!b)return;const n=ac.createBufferSource(),g=ac.createGain();n.buffer=dikis(b,m.end);n.loop=true;n.loopEnd=Math.min(m.end,b.duration);g.gain.value=0;muzG[k]=g;n.connect(g).connect(out);n.start();muzAyar(.7)}).catch(()=>{})};
 for(const e of ['pointerup','click','keydown'])addEventListener(e,wake0,{capture:true,passive:true});
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
 /* çalamazsa false döner, çağıran yedek sesi kullanır */
@@ -597,7 +603,7 @@ const X=window.EK_KUR({mat,flash,physHook,puffT,wetU,tip:(...a)=>tip(...a),damla
 const toast=(s,d=2.6)=>{$('toast').firstChild.textContent=s;$('toast').style.opacity=1;toastT=d};
 const tip=(k,s,d)=>{if(!G.tips[k]){G.tips[k]=1;toast(s,d)}};
 const clear=()=>{for(const a of [foes,shots,fish])for(const o of a)S.remove(o.m);foes=[];shots=[];fish=[];if(box)S.remove(box.held?box.c:box.m);box=null;floors.forEach(f=>tower.remove(f));floors=[];clearPow();clearPost();X.clear();for(const m of claws)m.visible=false;life.visible=false;cat.scale.setScalar(HERO.size)};
-const show=s=>{if(s!='play')ortam({});if(s!='menu'&&mapR)mapStop();G.st=s;$('menu').hidden=s!='menu';$('hud').hidden=s=='menu';$('pick').hidden=s!='pick';if(s!='play'){$('tag').hidden=true;if(s!='pause'){$('warn').hidden=true;warnT=0}}$('paused').hidden=s!='pause';$('end').hidden=s!='end';if(s!='play'){toastT=0;$('faint').hidden=$('chp').hidden=true;$('toast').style.opacity=0;$('joy').hidden=true;$('arrow').hidden=true;$('rage').hidden=true;inp.x=inp.y=0;ptr=null}};
+const show=s=>{if(s!='play')ortam({});if(s!='menu'&&mapR)mapStop();G.st=s;$('menu').hidden=s!='menu';if(ac)muzAyar();$('hud').hidden=s=='menu';$('pick').hidden=s!='pick';if(s!='play'){$('tag').hidden=true;if(s!='pause'){$('warn').hidden=true;warnT=0}}$('paused').hidden=s!='pause';$('end').hidden=s!='end';if(s!='play'){toastT=0;$('faint').hidden=$('chp').hidden=true;$('toast').style.opacity=0;$('joy').hidden=true;$('arrow').hidden=true;$('rage').hidden=true;inp.x=inp.y=0;ptr=null}};
 let tab='map',pickLv=1;
 const star=(on,s=30)=>GEM?gi(on?'star':'star_off','','st',`width="${s}" height="${s}"`):`<svg width="${s}" height="${s}" viewBox="0 0 30 30"><path d="M15 2l4 8.6 9.4 1-7 6.3 2 9.3L15 22.500l-8.4 4.7 2-9.3-7-6.3 9.4-1z" fill="${on?'#ffb52e':'#d8c39c'}" stroke="#8a5a3c" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
 const goals=(L,b)=>['Bölümü bitir',`${fmt(LV[L-1].par)} içinde bitir`,CT[LV[L-1].c]].map((t,i)=>`<div class="goal">${star(b>>i&1)}<span>${t}</span></div>`).join('');
@@ -957,8 +963,8 @@ let gN=0,gWas=0,gPr=0,gOff=false;let last=0,slowT=0,slowN=0;const guardFps=ms=>{
 const loop=n=>{if(window.__stop)return;requestAnimationFrame(loop);guardFps(n-last);const dt=Math.min(.05,(n-last)/1000||0);last=n;if(G.st=='play')step(dt);if(G.st!='menu')draw(G.st=='pause'?0:dt)};if(RICH)gfxSet(guzel);else $('gfx').hidden=true;requestAnimationFrame(loop);
 window.__game={mapTap,get mapA(){return mapA},get mapR(){return mapR},usePow,offer,POW,X,FOE,keys,hurtNest,spawn,wave,PIC,foePic,get reg(){return reg},set reg(v){reg=v},get fish(){return fish},get shots(){return shots},get post(){return post},get pow(){return pow},GFX,sun,cam,puffs,meet,unl,sfx,get ac(){return ac},BUF,ren,S,LITE,rage,G,step,draw,inp,cat,choose,start,save,buy,SK,LV,CFG,stars,menu,ask,setTab:t=>{tab=t;menu()},finish,get foes(){return foes},get box(){return box},set box(v){box=v},get floors(){return floors},
  /* galeri.js için */tower,mat,flash,stride,pose,hit,scratch,clear,paw,hurtCat,wake,burst,KIT,KITX,KIT3,KO,makeCat,walk,addFloor,putBox,putPost,clearPost,dropPow,DROPS,fishG,deal,warnBoss,meet,show,TAG,SES,MUZ,BUF,heroPic,face3,nap,mapMove,PW:POW,pf,gi,GEM,RICH,SX};
-if(GAL){const s=document.createElement('script');s.src='galeri.js?v=8';document.body.append(s)}
+if(GAL){const s=document.createElement('script');s.src='galeri.js?v=9';document.body.append(s)}
 }
 }
 </script>
-<script src="atmosfer.js?v=5"></script></body></html>
+<script src="atmosfer.js?v=6"></script></body></html>

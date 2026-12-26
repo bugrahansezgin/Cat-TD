@@ -125,10 +125,10 @@ const bagla=()=>{const w=window,g=w.__game,T=w.THREE,{S,cam,ren,G}=g,U={uT:{valu
 
 /* ---------- ses: müzik ve efekt ayrı yola alınır, ortam sesi kodla üretilir ---------- */
 const sesBagla=b=>{const w=b.w,g=b.g;if(g.ac){b.sesGec=true;return}const AC=w.AudioContext||w.webkitAudioContext;if(!AC)return;
- w.AudioContext=function(){const a=new AC(),kaz=a.createGain.bind(a),kay=a.createBufferSource.bind(a),au={a,kaynak:null},ef=kaz(),mz=kaz(),or=kaz(),fl=a.createBiquadFilter();let ilk=true;
+ w.AudioContext=function(){const a=new AC(),kaz=a.createGain.bind(a),kay=a.createBufferSource.bind(a),au={a,kaynaklar:[]},ef=kaz(),mz=kaz(),or=kaz(),fl=a.createBiquadFilter();let ilk=true;
   fl.type='lowpass';fl.frequency.value=20000;fl.connect(mz);
   a.createGain=()=>{const n=kaz();if(ilk){ilk=false;const c=n.connect.bind(n);n.connect=h=>{c(ef);mz.connect(h);or.connect(h);return ef.connect(h)}}return n};
-  a.createBufferSource=()=>{const n=kay(),c=n.connect.bind(n);n.connect=d=>{if(n.loop&&n.loopEnd>0){/* yalnız müzik: oyunun öbür döngüleri loopEnd kullanmaz */au.kaynak=n;const dc=d.connect.bind(d);d.connect=()=>dc(fl)}return c(d)};return n};
+  a.createBufferSource=()=>{const n=kay(),c=n.connect.bind(n);n.connect=d=>{if(n.loop&&n.loopEnd>0){/* yalnız müzik: oyunun öbür döngüleri loopEnd kullanmaz */au.kaynaklar.push(n);const dc=d.connect.bind(d);d.connect=()=>dc(fl)}return c(d)};return n};
   const sr=a.sampleRate,tam=(sn,f)=>{const q=a.createBuffer(1,sr*sn,sr);f(q.getChannelData(0));return q},dongu=(q,...ara)=>{const n=kay(),k=kaz();k.gain.value=0;n.buffer=q;n.loop=true;let s=n;for(const [t,f] of ara){const z=a.createBiquadFilter();z.type=t;z.frequency.value=f;s=s.connect(z)}s.connect(k);k.connect(or);n.start();return k};
   const cik=(d,at,f0,f1,sn,v)=>{let p=0;const N=sr*sn|0,s=at*sr|0;for(let i=0;i<N&&s+i<d.length;i++){const u=i/N;p+=2*Math.PI*(f0+(f1-f0)*u)/sr;d[s+i]+=Math.sin(p)*Math.sin(Math.PI*u)*v}};
   const gur=tam(3,d=>{for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1});
@@ -138,7 +138,7 @@ const sesBagla=b=>{const w=b.w,g=b.g;if(g.ac){b.sesGec=true;return}const AC=w.Au
    osc:dongu(tam(4,d=>{for(const t of [.2,1.3,2.5])for(let i=0;i<9;i++)cik(d,t+i*.055,4300,4250,.035,.3)}))};
   au.adim=()=>{if(!V.adg)return;const n=kay(),k=kaz(),z=a.createBiquadFilter(),t=a.currentTime;n.buffer=gur;z.type='bandpass';z.Q.value=.8;z.frequency.value=(250+V.adt*2200)*(.85+Math.random()*.3);k.gain.setValueAtTime(V.adg*.22,t);k.gain.exponentialRampToValueAtTime(.0008,t+.09);n.connect(z).connect(k).connect(or);n.start(t,Math.random()*2,.1)};
   au.dene=0;
-  au.ayarla=()=>{const t=a.currentTime,m=g.save&&g.save.mute?0:1,s=(p,v,h=.08)=>p.setTargetAtTime(v,t,h),dur=/^(pause|pick|end)$/.test(g.G.st)||performance.now()<au.dene;s(mz.gain,m*V.mzk);s(ef.gain,V.efk);s(or.gain,m);if(au.kaynak)s(au.kaynak.playbackRate,V.mzt);s(fl.frequency,V.bgm&&dur?5000*Math.pow(.05,V.bgm):20000,.18);const G={osm:.5,osy:.09,osk:.16,osc:.12};if(!au.ort&&(V.osm||V.osy||V.osk||V.osc))kurOrt();if(au.ort)for(const k in au.ort)s(au.ort[k].gain,V[k]*G[k],.2)};
+  au.ayarla=()=>{const t=a.currentTime,m=g.save&&g.save.mute?0:1,s=(p,v,h=.08)=>p.setTargetAtTime(v,t,h),dur=/^(pause|pick|end)$/.test(g.G.st)||performance.now()<au.dene;s(mz.gain,m*V.mzk);s(ef.gain,V.efk);s(or.gain,m);for(const k of au.kaynaklar)s(k.playbackRate,V.mzt);s(fl.frequency,V.bgm&&dur?5000*Math.pow(.05,V.bgm):20000,.18);const G={osm:.5,osy:.09,osk:.16,osc:.12};if(!au.ort&&(V.osm||V.osy||V.osk||V.osc))kurOrt();if(au.ort)for(const k in au.ort)s(au.ort[k].gain,V[k]*G[k],.2)};
   b.au=au;au.ayarla();return a}};
 
 /* ---------- değerleri oyuna yaz ---------- */

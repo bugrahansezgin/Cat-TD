@@ -15,7 +15,7 @@ const walk = d => fs.readdirSync(path.join(SRC, d), { withFileTypes: true })
   .flatMap(e => e.isDirectory() ? walk(d + '/' + e.name) : [d + '/' + e.name]);
 const assets = [...walk('ui'), ...walk('ikon'),
   // ses adları oyun kodunda uzantısız geçer ('aday/mini1'); aday klasöründen yalnızca anılanlar alınır
-  ...walk('ses').filter(f => f.endsWith('.mp3') && (!f.startsWith('ses/aday/') || html.includes(f.slice(4, -4))))];
+  ...walk('ses').filter(f => f.endsWith('.mp3') && f !== 'ses/muzik1.mp3' /* eski müzik, artık çalınmıyor */ && (!f.startsWith('ses/aday/') || html.includes(f.slice(4, -4))))];
 const files = [...new Set(['index.html', 'manifest.webmanifest', ...local.map(u => u.split('?')[0]), ...assets])];
 
 const hash = crypto.createHash('sha1');
