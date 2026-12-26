@@ -15,6 +15,13 @@ const KARE=[
   ses(a,sonra,tut){a.muzik(0);a.sx&&tut(a.sx.huzun());for(const t of [0,380,820])sonra(t,()=>a.sx&&a.sx.kir());[[160,1.35],[520,1.55],[900,1.25],[1300,1.45]].forEach(([t,h])=>sonra(t,()=>a.miyav(h)))}},
  {yazi:'“Yavrularıma kimse dokunamaz!”',dugme:'Savaş!',
   ses(a,sonra){a.muzik(1);a.cilgin();sonra(150,()=>a.sx&&a.sx.GIRIS.davul())}}];
+/* 31. bölüm kazanılınca: uyanış. Hepsi rüyaymış (mı?) */
+window.EK_SON=[
+ {img:'ui/hikaye/6.jpg',yazi:'“Yavrularımdan uzak dur!”',ses(a,sonra){a.muzik(.5);a.cilgin()}},
+ {img:'ui/hikaye/7.jpg',yazi:'“Geçti artık…”',ses(a,sonra){a.muzik(.3);a.mirilti();sonra(2100,()=>a.mirilti())}},
+ {img:'ui/hikaye/8.jpg',yazi:'“…Rüya mıymış?”',ses(a,sonra){a.muzik(.8);sonra(600,()=>a.miyav(.8))}},
+ {img:'ui/hikaye/9.jpg',yazi:'“Sen yine de uslu dur bakalım.”',ses(a,sonra){a.muzik(1);sonra(500,()=>a.miyav(1))}},
+ {img:'ui/hikaye/10.jpg',sinif:'goz',yazi:'“…Yoksa?”',dugme:'Son',ses(a,sonra){a.muzik(0);sonra(700,()=>a.sx&&a.sx.supurge(3))}}];
 const yol=i=>'ui/hikaye/'+(i+1)+'.jpg';
 
 const stil=document.createElement('style');stil.textContent=`
@@ -48,10 +55,10 @@ window.EK_BASLA=basla=>{
  document.body.append(el)};
 
 let acik=false;
-window.EK_HIKAYE=(ses,bitince)=>{
+window.EK_HIKAYE=(ses,bitince,kareler=KARE)=>{
  if(acik)return;acik=true;
- const el=document.createElement('div');el.id='hk';el.setAttribute('role','dialog');el.setAttribute('aria-label','Açılış hikayesi');
- el.innerHTML=KARE.map((k,i)=>`<img class="resim ${k.sinif||''}" src="${yol(i)}" alt="">`).join('')+'<p aria-live="polite"></p><div class="alt">Devam etmek için dokun</div><button class="atla">Atla</button><button class="git" hidden></button>';
+ const el=document.createElement('div');el.id='hk';el.setAttribute('role','dialog');el.setAttribute('aria-label','Hikaye');
+ el.innerHTML=kareler.map((k,i)=>`<img class="resim ${k.sinif||''}" src="${k.img||yol(i)}" alt="">`).join('')+'<p aria-live="polite"></p><div class="alt">Devam etmek için dokun</div><button class="atla">Atla</button><button class="git" hidden></button>';
  document.body.append(el);
  const resim=el.querySelectorAll('.resim'),yazi=el.querySelector('p'),alt=el.querySelector('.alt'),git=el.querySelector('.git');
  let n=-1,zaman=[],surekli=[],son=0;
@@ -59,12 +66,12 @@ window.EK_HIKAYE=(ses,bitince)=>{
  const tut=d=>surekli.push(d);
  const sonra=(ms,is)=>zaman.push(setTimeout(is,ms));
  const kapat=()=>{durdur();removeEventListener('keydown',tus,true);el.remove();acik=false;ses.muzik(1);bitince()};
- const goster=()=>{durdur();son=performance.now();const k=KARE[++n];
+ const goster=()=>{durdur();son=performance.now();const k=kareler[++n];
   resim.forEach((r,i)=>r.classList.toggle('on',i==n));yazi.textContent=k.yazi;
   git.hidden=!k.dugme;git.textContent=k.dugme||'';alt.hidden=!!k.dugme;if(k.dugme)git.focus();
   k.ses(ses,sonra,tut)};
  /* yanlışlıkla çift dokunuş kare atlatmasın */
- const ileri=()=>{if(performance.now()-son<600)return;n<KARE.length-1?goster():kapat()};
+ const ileri=()=>{if(performance.now()-son<600)return;n<kareler.length-1?goster():kapat()};
  const tus=e=>{e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;e.code=='Escape'?kapat():/^(Space|Enter|ArrowRight)$/.test(e.code)&&ileri()};
  addEventListener('keydown',tus,true);
  el.addEventListener('click',e=>e.target.closest('.atla')?kapat():ileri());
