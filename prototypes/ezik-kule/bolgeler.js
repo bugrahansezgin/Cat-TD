@@ -55,7 +55,7 @@ window.EK={
  /* 10. bölümden sonra güçlenen kediye yetişen zorluk: [bölüm, düşman canı, düşman hasarı, boss canı] katları, aradakiler oranlanır */
  /* dik: [bölüm, eğim, ilk dalga]. Kule bölüm içinde 2 kattan 7 kata çıkar; sonraki dalgalar buna yetişsin diye can (1+eğim*(dalga-1)^1.3) ile çarpılır */
  dik:[[20,0,1],[25,.15,.9],[30,.05,.8]],
- hard:[[9,1,1,1],[10,1.15,1.15,1.4],[11,1.3,1.2,1.2],[12,1.2,1.15,1.2],[15,1.35,1.25,1.5],[16,1.45,1.3,1.4],[17,1.25,1.15,1.4],[20,1.7,1.5,1.9],[21,1.9,1.6,1.95],[22,1.8,1.45,1.95],[23,1.9,1.5,2.05],[24,1.85,1.45,2],[25,2.18,1.8,2.4],[26,1.78,1.3,1.85],[27,1.82,1.35,2.05],[28,2,1.5,2.15],[29,1.95,1.45,2.15],[30,1.83,1.3,2.15]],
+ hard:[[9,1,1,1],[10,1.15,1.15,1.4],[11,1.3,1.2,1.2],[12,1.2,1.15,1.2],[15,1.35,1.25,1.5],[16,1.45,1.3,1.4],[17,1.25,1.15,1.4],[20,1.7,1.5,1.9],[21,1.99,1.73,2.03],[22,1.89,1.57,2.03],[23,1.99,1.62,2.13],[24,1.94,1.57,2.08],[25,2.29,1.94,2.5],[26,1.87,1.4,1.92],[27,1.91,1.46,2.13],[28,2.1,1.62,2.24],[29,2.05,1.57,2.24],[30,1.92,1.4,2.24]],
  night:{sp:1.12,fish:2},                 /* gece: düşman hızı ve balık katı */
  patch:{r:1.7,oil:.16,mud:.58,heat:22,burn:9,cycle:[3.2,1,2.2]},   /* zemin: yarıçap, yağda tutuş, çamurda hız, ocağın düşmana (sn başına) ve kediye hasarı, soğuk/uyarı/sıcak süresi */
  wind:.85,shell:[5,1.1,.2],lid:.3,    /* rüzgâr itişi; salyangoz: açık süre, kapalı süre, kapalıyken alınan hasar; tencerenin yumaktan aldığı hasar */
