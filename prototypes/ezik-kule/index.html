@@ -151,7 +151,7 @@ div#tag .we b{background:#bfe4f7}
 <script src="yaratiklar.js?v=8"></script>
 <script src="sesler.js?v=9"></script>
 <script src="hikaye.js?v=9"></script>
-<script src="bolgeler.js?v=18"></script>
+<script src="bolgeler.js?v=20"></script>
 <script>
 {
 const $=i=>document.getElementById(i),T=window.THREE,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,
@@ -298,13 +298,13 @@ const store=()=>{try{localStorage.setItem(SKEY,JSON.stringify(save))}catch(e){}}
 /* ---------- ses ---------- */
 /* ses/ klasöründeki kayıtlar (ElevenLabs). Dosya açılamazsa eski üretilmiş sesler çalar.
    ad:[dosyalar, ses düzeyi, en uzun süre (sn), en sık aralık (sn), en yüksek andan başlasın mı] */
-const SES={miyav:[['aday/mini1','aday/mini2','aday/mini4'],.08,1,.15],cilgin:[['cilgin2'],.15,1.5,.5],pati:[['pati1'],.06,.35,.08,1],yumak:[['yumak2'],.02,.16,.09,1],pop:[['pop1'],.06,.2,.05],balik:[['balik2'],.045,.45,.05],ah:[['aday/mirk2','aday/mirk3','aday/mirk4'],.08,.45,.3],yuva:[['yuva2'],.09,.6,.15,1],sprey:[['sprey1'],.035,.45,.15],tik:[['tik1'],.05,.2,.04,1],patron:[['patron2'],.12,2.8,1],kazandi:[['kazandi2'],.13,2.4,1],kaybetti:[['kaybetti1'],.1,2.2,1],guc:[['guc1'],.07,.8,.1],tirmala:[['tirmala2'],.06,1.1,.5],bayil:[['bayil2'],.08,1.4,.5]},MUZ={f:'muzik1',v:.15,end:54.857}; /* end: 24 ölçü, döngü burada başa sarar */
+const SES={miyav:[['aday/mini1','aday/mini2','aday/mini3','aday/mini4','aday/civil2','aday/civil3','aday/civil4','miyav3'],.08,1,.15],cilgin:[['cilgin2'],.15,1.5,.5],pati:[['pati1'],.06,.35,.08,1],yumak:[['yumak2'],.02,.16,.09,1],pop:[['pop1'],.06,.2,.05],balik:[['balik2'],.045,.45,.05],ah:[['aday/mirk2','aday/mirk3','aday/mirk4','aday/miyk1','aday/miyk2'],.08,.45,.3],yuva:[['yuva2'],.09,.6,.15,1],sprey:[['sprey1'],.035,.45,.15],tik:[['tik1'],.05,.2,.04,1],patron:[['patron2'],.12,2.8,1],kazandi:[['kazandi2'],.13,2.4,1],kaybetti:[['kaybetti1'],.1,2.2,1],guc:[['guc1'],.07,.8,.1],tirmala:[['tirmala2'],.06,1.1,.5],bayil:[['bayil2'],.08,1.4,.5]},MUZ={f:'muzik1',v:.15,end:54.857}; /* end: 24 ölçü, döngü burada başa sarar */
 /* ses-dene.html sayfasında seçilenler varsayılanların yerine geçer */
 try{const q=JSON.parse(localStorage.getItem('ezik-kule-ses')||'{}');for(const k of ['ah','miyav']){/* kaldırılan homurdanma eski seçimde kaldıysa yerine yeni sesler */const o=q[k]||[],f=[...o.filter(n=>/^[\w/]+$/.test(n)&&!/homur/.test(n)),...(o.some(n=>/homur/.test(n))?SES[k][0]:[])];if(f.length)SES[k][0]=f}}catch(e){}
 const RAW={},BUF={},lastP={};for(const f of [MUZ.f,...Object.values(SES).flatMap(q=>q[0])])RAW[f]=fetch('ses/'+f+'.mp3').then(q=>q.ok?q.arrayBuffer():null).catch(()=>null);
 let ac,out,muzG,muzK=1;/* hikaye sırasında müzik kısılır */const muzik=k=>{muzK=k;if(muzG){const t=ac.currentTime;muzG.gain.cancelScheduledValues(t);muzG.gain.setTargetAtTime(MUZ.v*k,t,.35)}};const vol=()=>{if(out)out.gain.setTargetAtTime(save.mute?0:1,ac.currentTime,.03)};
 /* kayıtların düzeyi çok farklı: en gür anına göre eşitlenir, baştaki sessizlik atlanır */
-const prep=(b,pk)=>{const d=b.getChannelData(0),w=Math.round(b.sampleRate*.01),e=[];let top=0;for(let i=0;i+w<=d.length;i+=w){let q=0;for(let j=0;j<w;j++){q+=d[i+j]**2;top=Math.max(top,Math.abs(d[i+j]))}e.push(Math.sqrt(q/w))}const m=Math.max(...e)||1,i=pk?e.indexOf(m)-3:e.findIndex(v=>v>m*.12)-1;return{b,at:Math.max(0,i)*.01,g:1/m,top}};
+const prep=(b,pk)=>{const d=b.getChannelData(0),w=Math.round(b.sampleRate*.01),e=[];let top=0;for(let i=0;i+w<=d.length;i+=w){let q=0;for(let j=0;j<w;j++){q+=d[i+j]**2;top=Math.max(top,Math.abs(d[i+j]))}e.push(Math.sqrt(q/w))}const m=Math.max(...e)||1,i=pk?e.indexOf(m)-3:e.findIndex(v=>v>m*.12)-1;return{b,at:Math.max(0,i)*.01,g:1/m,top,kesik:!pk&&e[0]>m*.6/* kayıt gür yerden başlıyor: yumuşak girilir */}};
 const wake0=()=>{if(ac){if(ac.state!='running'&&!document.hidden)ac.resume();return}try{ac=new (window.AudioContext||webkitAudioContext)()}catch(e){return}
  const lim=ac.createDynamicsCompressor();lim.connect(ac.destination);out=ac.createGain();out.gain.value=save.mute?0:1;out.connect(lim);ac.resume();
  for(const q of Object.values(SES))for(const f of q[0])RAW[f].then(a=>a&&ac.decodeAudioData(a)).then(b=>{if(b)BUF[f]=prep(b,q[4])}).catch(()=>{});
@@ -313,7 +313,7 @@ for(const e of ['pointerup','click','keydown'])addEventListener(e,wake0,{capture
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
 /* çalamazsa false döner, çağıran yedek sesi kullanır */
 const play=(n,v=1,rate=1)=>{if(save.mute||!ac)return true;const q=SES[n],f=q[0][Math.random()*q[0].length|0],B=BUF[f];if(!B)return false;const t=ac.currentTime;if(t-(lastP[n]??-9)<q[3])return true;lastP[n]=t;
- const o=ac.createBufferSource(),g=ac.createGain(),d=Math.min(q[2],B.b.duration-B.at),V=Math.min(q[1]*v*B.g,.9/B.top);o.buffer=B.b;o.playbackRate.value=rate;g.gain.setValueAtTime(V,t);g.gain.setValueAtTime(V,t+d*.75/rate);g.gain.linearRampToValueAtTime(0,t+d/rate);o.connect(g).connect(out);o.start(t,B.at,d);return true};
+ const o=ac.createBufferSource(),g=ac.createGain(),d=Math.min(q[2],B.b.duration-B.at),V=Math.min(q[1]*v*B.g,.9/B.top);o.buffer=B.b;o.playbackRate.value=rate;if(B.kesik){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(V,t+.07)}else g.gain.setValueAtTime(V,t);g.gain.setValueAtTime(V,t+d*.75/rate);g.gain.linearRampToValueAtTime(0,t+d/rate);o.connect(g).connect(out);o.start(t,B.at,d);return true};
 const snd=(f0,f1,d,type='sine',v=.12)=>{if(save.mute||!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d)};
 let bossN=2;const SX=window.EK_SES&&window.EK_SES({ac:()=>ac,out:()=>out,mute:()=>save.mute});
 let lastHit=0,combo=0,comboT=0;const vr=(a=.06)=>1+(Math.random()*2-1)*a,tada=()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>snd(f,f,.2,'triangle',.12),i*120));
@@ -403,9 +403,13 @@ L.forEach((list,v)=>{const t=grain(v),im=new T.InstancedMesh(pg,surf({map:t,bump
 /* sarmal örgü halı: kalın, yumuşak halkalar ve hafif iplik kabartması */
 const yv=document.createElement('canvas');yv.width=yv.height=64;const y=yv.getContext('2d');y.fillStyle='#999';y.fillRect(0,0,64,64);y.strokeStyle='#666';y.lineWidth=9;for(const k of [-64,0,64]){y.beginPath();y.moveTo(k-10,74);y.lineTo(k+74,-10);y.stroke()}
 const yt=new T.CanvasTexture(yv);yt.wrapS=yt.wrapT=T.RepeatWrapping;const wool={},woolM=h=>wool[h]||(wool[h]=surf({color:h,bumpMap:yt,bumpScale:1.2,specular:0x0c0c0c,shininess:4,roughness:.96}));
-const under=new T.Mesh(new T.CircleGeometry(9.7,64),woolM(0x15605e));under.rotation.x=-PI/2;under.position.y=.03;under.receiveShadow=true;SAL.add(under);
-for(let i=0;i<14;i++){const r=.35+i*.7,g=new T.TorusGeometry(r,.37,6,64),q=g.attributes.uv,n=Math.max(3,Math.round(r*7));for(let j=0;j<q.count;j++)q.setXY(j,q.getX(j)*n,q.getY(j)*2);
- const m=new T.Mesh(g,woolM(i==13?0xfff0d2:i==10?0xf2c079:i>5?0x1f827e:i==5?0xfff0d2:0x2a918b));m.rotation.x=-PI/2;m.scale.z=.3;m.position.y=.04;m.receiveShadow=true;SAL.add(m)}
+/* düz halı: halkalar 3B değil, kaplamaya çizilir */
+const haliC={},haliM=(n,pal,k=1)=>{const cols=Array.from({length:n},(_,i)=>pal(i,n)),key=cols.join();let t=haliC[key];
+ if(!t){const cv=document.createElement('canvas');cv.width=cv.height=1024;const x=cv.getContext('2d'),R=n*.7+.02,p=512/R;
+  for(let i=n-1;i>=0;i--){x.fillStyle='#'+cols[i].toString(16).padStart(6,'0');x.beginPath();x.arc(512,512,(.72+i*.7)*p,0,PI*2);x.fill();x.strokeStyle='rgba(110,72,38,.16)';x.lineWidth=3;x.stroke()}
+  t=haliC[key]=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8}
+ const m=new T.Mesh(new T.CircleGeometry((n*.7+.02)*k,72),surf({map:t,specular:0x0c0c0c,shininess:4,roughness:.96}));m.rotation.x=-PI/2;m.position.y=.04;m.receiveShadow=true;return m};
+SAL.add(haliM(14,i=>i==13?0xd8c3a2:i==10?0xc6ab89:i>5?0xbb9e80:i==5?0xd8c3a2:0xc5a98a));
 /* mobilya */
 const room=[[cube,0xf6d9a8,[0,7,-19],[80,14,1]],[cube,0xfff3dc,[0,.7,-18.4],[80,1.4,.4]],
  [cube,0xfff3dc,[7,8,-18.3],[9,8,.4]],[cube,0x9edbe8,[7,8,-18.1],[8,7,.4]],[cube,0xfff3dc,[7,8,-17.9],[.3,7,.3]],[cube,0xfff3dc,[7,8,-17.9],[8,.3,.3]],[cube,0xf0563f,[1.7,8,-17.8],[1.8,9,.5]],[cube,0xf0563f,[12.3,8,-17.8],[1.8,9,.5]],
@@ -422,7 +426,7 @@ const room=[[cube,0xf6d9a8,[0,7,-19],[80,14,1]],[cube,0xfff3dc,[0,.7,-18.4],[80,
  /* bitki */[taper(1.75,1.15,2.7),0xf0705a,[15.5,1.35,-6]],[tor(1.7,.2),0xd9533f,[15.5,2.7,-6],1,[PI/2,0,0]],[cyl,0x5a3a26,[15.5,2.66,-6],[1.6,.1,1.6]],[cyl,0x3a7a40,[15.5,3.6,-6],[.16,2,.16]],...Array.from({length:12},(_,i)=>[sph,[0x4d9a4a,0x3a8347,0x62b057][i%3],[15.5+Math.cos(i*.9)*(1.1+i%3*.4),4+(i%4)*.75,-6+Math.sin(i*.9)*(1.1+i%3*.4)],[.55,1.6,.14],[Math.sin(i*.9)*.9,0,Math.cos(i*.9)*-.9]]),
  /* kitaplık */[cube,0x7d4a2a,[-18.4,5,-4],[.4,10,8]],...[0,1,2,3].map(i=>[rb(2.6,.35,8.4,.12),0xa9683d,[-17.4,.4+i*3.1,-4]]),...[-8,0].map(z=>[rb(2.6,10,.4,.12),0xa9683d,[-17.4,5,z]]),...Array.from({length:18},(_,i)=>[cube,[0xf0563f,0xfff0d2,0x1c7f7c,0xf2c079][i%4],[-17,1.65+Math.floor(i/6)*3.1+(i%3)*.1,-7+(i%6)*1.15],[1.6,2.1+(i%3)*.2,.75],[i%5==4?.14:0,0,0]]),
  /* dev terlik + top */[sph,0xf0705a,[14.5,.6,7],[1.5,.7,2.8],[0,.5,0]],[sph,0xfff0d2,[14.1,1,6.2],[1.2,.8,1.4],[0,.5,0]],[ball,0xf2c079,[-14,1.2,8],1.2]];
-SAL.add(mk(phys(geo(room),'room')));MAPK={pg,W,tone,wood,room,woolM,yt}}
+SAL.add(mk(phys(geo(room),'room')));MAPK={pg,W,tone,wood,room,woolM,yt,haliM}}
 
 /* ---------- kedi ---------- */
 /* Blender'da modellenen kedi: parçalar paketlenmiş köşe verisi olarak gelir */
@@ -585,7 +589,7 @@ const usePow=k=>{const c=cat.position;burst(c.x,1,c.z,0xffc24d,24,5);sfx.guc();
  else if(k=='laser'){G.laser=CFG.laserTime;if(!dot){dot=laser;laserMove();S.add(dot)}}
  else X.yagmurla(foes.filter(e=>!e.hid),CFG.rainDmg)};
 const inp={x:0,y:0},keys={};
-const X=window.EK_KUR({mat,flash,physHook,puffT,wetU,tip:(...a)=>tip(...a),damla:(x,y,z,a,b)=>{const p=ps[pi];Object.assign(p,{l:.75,x,y,z,a,b:.6,c:b});pm.setColorAt(pi,cc.set(0x4fb8ee));pi=(pi+1)%PN;pm.instanceColor.needsUpdate=true},GEM,nap:(...a)=>nap(...a),KO,T,S,G,CFG,FOE,LV,geo,mk,rb,taper,sph,ball,cyl,cone,cube,tor,surf,phys,unpack,MODEL,FG,LEG,legged,addBrush,bigCuc,orgR,JAW,burst,sfx,rnd,clamp,hyp,sun,hemi,rim,SAL,LITE,RICH,ENV,woolM:MAPK.woolM,yt:MAPK.yt,cat,dropG,
+const X=window.EK_KUR({mat,flash,physHook,puffT,wetU,tip:(...a)=>tip(...a),damla:(x,y,z,a,b)=>{const p=ps[pi];Object.assign(p,{l:.75,x,y,z,a,b:.6,c:b});pm.setColorAt(pi,cc.set(0x4fb8ee));pi=(pi+1)%PN;pm.instanceColor.needsUpdate=true},GEM,nap:(...a)=>nap(...a),KO,T,S,G,CFG,FOE,LV,geo,mk,rb,taper,sph,ball,cyl,cone,cube,tor,surf,phys,unpack,MODEL,FG,LEG,legged,addBrush,bigCuc,orgR,JAW,burst,sfx,rnd,clamp,hyp,sun,hemi,rim,SAL,LITE,RICH,ENV,woolM:MAPK.woolM,haliM:MAPK.haliM,yt:MAPK.yt,cat,dropG,
  toast:(...a)=>toast(...a),spawn:k=>spawn(k),hurtCat:d=>hurtCat(d),hurtNest:d=>hurtNest(d),mp:(x,y)=>mp(x,y),at:i=>at(i),foes:()=>foes,shot:o=>shots.push(o),shake:v=>{shake=Math.max(shake,v)},shadow:()=>{ren.shadowMap.needsUpdate=true},
  leaf:(x,y,z,vx,vz,c)=>{const p=ps[pi];Object.assign(p,{l:.9,x,y,z,a:vx,b:3.5,c:vz});pm.setColorAt(pi,cc.set(c));pi=(pi+1)%PN;pm.instanceColor.needsUpdate=true}});
 /* süt, lazer ve yumak yağmuru güçlerinin Blender modelleri */
@@ -620,7 +624,7 @@ const mp=(x,y)=>[(x-195)/MK,(y-MH/2)/(MK*MS)];
 const nap=(s,i,x,y,ry=.25)=>{const [X,Z]=mp(x,y),m=mk(boxG),k=makeCat(i,1.15),P=k.head.geometry.attributes,f=new T.Color();let bd=9;for(let j=0;j<P.position.count;j++){const d=hyp(P.position.getX(j)-.32,P.position.getY(j)-.56,P.position.getZ(j)-.55);if(d<bd){bd=d;f.setRGB(P.color.getX(j),P.color.getY(j),P.color.getZ(j))}}
  const c=f.getHex();k.head.add(mk(phys(geo([-1,1].flatMap(d=>[[sph,c,[d*.32,.29,.575],[.185,.185,.105]],[new T.TorusGeometry(.11,.024,8,14,PI),0x2a1a16,[d*.325,.3,.675],1,[0,d*.2,PI]]])),'fur'),false));
  m.position.set(X,0,Z);m.scale.setScalar(2.1);m.rotation.y=k.rotation.y=ry;k.position.set(X+Math.sin(ry)*.42,.12,Z+Math.cos(ry)*.42);k.head.rotation.set(.2,0,.17);k.head.position.y-=.1;m.userData.tap='cat';m.userData.cat=k;s.add(m,k)};
-const mapScene=bl=>{if(MSC[bl])return MSC[bl];if(bl)return MSC[bl]=X.mapScene(bl);const s=MSC[0]=new T.Scene(),o=new T.Object3D(),c=new T.Color(),R=Math.random,{pg,W,tone,wood,room,woolM}=MAPK;s.background=new T.Color(0x7a4a28);s.environment=ENV;
+const mapScene=bl=>{if(MSC[bl])return MSC[bl];if(bl)return MSC[bl]=X.mapScene(bl);const s=MSC[0]=new T.Scene(),o=new T.Object3D(),c=new T.Color(),R=Math.random,{pg,W,tone,wood,room,haliM}=MAPK;s.background=new T.Color(0x7a4a28);s.environment=ENV;
  s.add(new T.HemisphereLight(0xfff4e0,0xb87748,RICH?.8:1.25));const r=new T.DirectionalLight(0xbfe0ff,.6);r.position.set(12,9,-14);s.add(r);
  const l=s.sun=new T.DirectionalLight(0xffe7bd,RICH?2.15:2.3);l.position.set(-38,66,30);l.castShadow=true;l.shadow.mapSize.setScalar(LITE?2048:4096);l.shadow.radius=2.4;l.shadow.bias=-.0008;l.shadow.normalBias=.05;Object.assign(l.shadow.camera,{left:-64,right:64,top:64,bottom:-64,near:1,far:180});s.add(l);
  /* zemin, duvar, kapı, pencere */
@@ -636,8 +640,8 @@ const mapScene=bl=>{if(MSC[bl])return MSC[bl];if(bl)return MSC[bl]=X.mapScene(bl
  /* geniş ekranda yanlar da dolu */
  put(plant,-120,520,1);put(sofa,-250,960,.9,.9);put(shelf,-330,430,1);put(plant,560,1180,1);put(sofa,640,560,.9,-.9);put(slip,520,880,1,-.4);
  /* halılar */
- const rug=(x,y,n,k)=>{for(let i=0;i<n;i++){const m=new T.Mesh(new T.TorusGeometry(.35+i*.7,.37,6,56),woolM(i==n-1?0xfff0d2:i==n-3?0xf2c079:i%5==4?0xfff0d2:k));m.rotation.x=-PI/2;m.scale.z=.3;const [X,Z]=mp(x,y);m.position.set(X,.04,Z);m.receiveShadow=true;s.add(m)}};
- rug(205,815,11,0x238f89);rug(215,1235,8,0xd9533f);rug(215,372,8,0x2a918b);
+ const rug=(x,y,n,k)=>{const m=haliM(n,i=>i==n-1?0xd8c3a2:i==n-3?0xc6ab89:i%5==4?0xd8c3a2:k),[X,Z]=mp(x,y);m.position.x=X;m.position.z=Z;s.add(m)};
+ rug(205,815,11,0xc5a98a);rug(215,1235,8,0xc49d85);rug(215,372,8,0xaeaa8e);
  /* oyuncaklar ve yavru */
  const yarn=k=>G2([[ball,k,[0,0,0],1],...[[.5,.4],[1.6,.9],[1,2],[.2,1.5]].map(q=>[tor(1,.07),0xffd9c8,[0,0,0],1,[...q,0]])]);
  for(const [c,x,y,k] of [[0xf0563f,346,1130,.9],[0x2a9088,352,1262,.62],[0xf2c079,110,640,.6]])put(yarn(c),x,y,k,0,k).userData.tap='roll';

@@ -90,7 +90,7 @@ window.EK={
 };
 
 window.EK_KUR=C=>{
-const {nap,KO,T,S,G,CFG,FOE,LV,geo,mk,rb,taper,sph,ball,cyl,cone,cube,tor,surf,phys,unpack,MODEL,FG,LEG,legged,addBrush,bigCuc,orgR,JAW,burst,toast,sfx,spawn,hurtCat,hurtNest,cat,rnd,clamp,hyp,sun,hemi,rim,SAL,LITE,RICH,ENV,woolM,yt,mp,at,postG,fishG,boxG,makeCat,dropG,ringG,ringM,mat,physHook}=C,E=window.EK,PI=Math.PI;
+const {nap,KO,T,S,G,CFG,FOE,LV,geo,mk,rb,taper,sph,ball,cyl,cone,cube,tor,surf,phys,unpack,MODEL,FG,LEG,legged,addBrush,bigCuc,orgR,JAW,burst,toast,sfx,spawn,hurtCat,hurtNest,cat,rnd,clamp,hyp,sun,hemi,rim,SAL,LITE,RICH,ENV,woolM,haliM,yt,mp,at,postG,fishG,boxG,makeCat,dropG,ringG,ringM,mat,physHook}=C,E=window.EK,PI=Math.PI;
 /* zorluk eğrisi: CFG'nin can ve hasar kurallarının üstüne biner */
 const hard=(L,i)=>{const h=E.hard;if(L<=h[0][0])return 1;for(let j=1;j<h.length;j++)if(L<=h[j][0]){const a=h[j-1],b=h[j];return a[i]+(b[i]-a[i])*(L-a[0])/(b[0]-a[0])}return h[h.length-1][i]};
 const dik=(L,i)=>{const h=E.dik;if(L<=h[0][0])return h[0][i];for(let j=1;j<h.length;j++)if(L<=h[j][0]){const a=h[j-1],b=h[j];return a[i]+(b[i]-a[i])*(L-a[0])/(b[0]-a[0])}return h[h.length-1][i]};
@@ -224,8 +224,8 @@ const texC={},floorTex=r=>texC[r]||(texC[r]=r==1?
  cvT(1024,1024,x=>{for(let i=0;i<4;i++){x.fillStyle=i%2?'#79b84c':'#6aa943';x.fillRect(0,i*256,1024,256)}let z=7;const R=()=>(z=(z*16807)%2147483647)/2147483647;for(let i=0;i<5200;i++){const a=R()*1024,b=R()*1024,l=7+R()*13;x.strokeStyle=['#5b963a88','#8cca5c88','#a2d86c66','#4f883377'][i%4];x.lineWidth=2+R()*1.6;x.beginPath();x.moveTo(a,b);x.lineTo(a+(R()-.5)*7,b-l);x.stroke()}for(let i=0;i<46;i++){const a=R()*1024,b=R()*1024;for(let j=0;j<5;j++){x.fillStyle='#fffdf0';x.beginPath();x.arc(a+Math.cos(j*1.257)*5,b+Math.sin(j*1.257)*5,3.6,0,7);x.fill()}x.fillStyle='#ffc531';x.beginPath();x.arc(a,b,3.4,0,7);x.fill()}}));
 const plane=(r,w,h,tile)=>{const g=new T.PlaneGeometry(w,h),u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*w/tile,u.getY(i)*h/tile);const t=floorTex(r);t.wrapS=t.wrapT=T.RepeatWrapping;const m=new T.Mesh(g,surf({map:t,specular:0x222222,shininess:r==1?40:4,roughness:r==1?.34:.95}));m.rotation.x=-PI/2;m.receiveShadow=true;return m};
 const check=cvT(512,512,x=>{x.fillStyle='#fff3dc';x.fillRect(0,0,512,512);for(let i=0;i<8;i++){x.fillStyle='#e8705a88';if(i%2)x.fillRect(i*64,0,64,512);if(i%2)x.fillRect(0,i*64,512,64)}x.strokeStyle='#d9533f';x.lineWidth=16;x.strokeRect(8,8,496,496)});
-const rug=(o,x,z,n,pal,k=1)=>{for(let i=0;i<n;i++){const m=new T.Mesh(new T.TorusGeometry((.35+i*.7)*k,.37*k,6,60),woolM(pal(i,n)));m.rotation.x=-PI/2;m.scale.z=.3;m.position.set(x,.04,z);m.receiveShadow=true;o.add(m)}};
-const kPal=(i,n)=>i==n-1?0xfff0d2:i==n-4?0xf2b84a:i>5?0x3f6f9f:i==5?0xfff0d2:0x4f82b2;
+const rug=(o,x,z,n,pal,k=1)=>{const m=haliM(n,pal,k);m.position.x=x;m.position.z=z;o.add(m)};
+const kPal=(i,n)=>i==n-1?0xd8c3a2:i==n-4?0xc6ab89:i>5?0xbb9e80:i==5?0xd8c3a2:0xc5a98a; /* halılar soluk: zeminle yakın ton, geri planda kalsın */
 const blanket=(w)=>{const g=rb(w,.12,w,.05,1),gp=g.attributes.position,gu=g.attributes.uv;for(let i=0;i<gp.count;i++)gu.setXY(i,gp.getX(i)/w+.5,gp.getZ(i)/w+.5);const m=new T.Mesh(g,surf({map:check,bumpMap:yt,bumpScale:.6,roughness:.92,specular:0x0c0c0c,shininess:4}));m.receiveShadow=true;return m};
 /* eşyalar: [parça listesi], tabanı yerde, orta noktası sıfırda */
 const P={
@@ -248,7 +248,7 @@ const P={
 };
 const place=(o,parts,x,z,ry=0,k=1)=>{const m=mk(phys(geo(parts),'room'));m.position.set(x,0,z);m.rotation.y=ry;m.scale.setScalar(k);o.add(m);return m};
 const ROOM=[()=>SAL,
- ()=>{const o=new T.Group(),f=plane(1,90,90,18.4);o.add(f);const u=new T.Mesh(new T.CircleGeometry(9.7,64),woolM(0x2f5880));u.rotation.x=-PI/2;u.position.y=.03;u.receiveShadow=true;o.add(u);rug(o,0,0,14,kPal);
+ ()=>{const o=new T.Group(),f=plane(1,90,90,18.4);o.add(f);rug(o,0,0,14,kPal);
   place(o,[[cube,0xfbe3b4,[0,7,-19],[80,14,1]],[cube,0xfffaee,[0,5.6,-18.45],[80,3.2,.1]],...Array.from({length:34},(_,i)=>[rb(1.9,1.4,.12,.05),i%2?0x8fc4b4:0xf7ead0,[-33+i*2,5,-18.35]]),...Array.from({length:34},(_,i)=>[rb(1.9,1.4,.12,.05),i%2?0xf7ead0:0x8fc4b4,[-33+i*2,6.5,-18.35]]),[cube,0xfffaee,[2,10,-18.3],[7,5,.4]],[cube,0x9edbe8,[2,10,-18.1],[6,4.2,.4]],[cube,0xfffaee,[2,10,-17.9],[.25,4.2,.3]],[rb(9,.4,1.6,.1),0xb9753f,[-9,9,-17.8]],...Array.from({length:6},(_,i)=>[taper(.5,.5,1.3),[0xf0563f,0xffc531,0x8fc4b4][i%3],[-12.4+i*1.4,9.8,-17.8]])],0,0);
   place(o,P.tezgah(10),-9.5,-16.6);place(o,P.ocak(),-1.6,-16.6);place(o,P.tezgah(9.6),6,-16.6);
   /* evye musluğu, ekmek */
@@ -443,7 +443,7 @@ const mapScene=r=>{const s=new T.Scene();s.background=new T.Color(r==1?0xb9a68c:
  const f=plane(r,150,150,r==1?14:17);s.add(f);const put=(parts,x,y,k=1,ry=0,tap='wob')=>{const [X,Z]=mp(x,y),m=place(s,parts,X,Z,ry,k);m.userData.tap=tap;return m},rg=(x,y,n,pal)=>{const [X,Z]=mp(x,y);rug(s,X,Z,n,pal)};
  const door=[[rb(5.6,8.6,.7,.25),0x8a4f2c,[4.6,4.3,.1]],[rb(4.4,7.9,.5,.2),0xffc24d,[4.6,4,.35]],[rb(3.2,2.6,.3,.12),0xf0a63a,[4.6,2,.55]],[rb(3.2,2.9,.3,.12),0xf0a63a,[4.6,5.8,.55]],[ball,0x8a4f2c,[6.3,3.9,.8],.26]];
  if(r==1){put([[cube,0xfbe3b4,[0,7,-.6],[100,14,1]],[cube,0xfffaee,[0,.5,0],[100,1,.4]],...door],195,150,1,0,0);nap(s,KO[1],332,900,-.25);put(P.tezgah(8),60,196,.72);put(P.ocak(),160,196,.72);put(P.dolap(),30,560,.62,.9);put(P.cop(),350,400,.8);put(P.sandalye(),352,770,.72,-.6);put(P.sut(),62,1090,.8,.4);put(P.oklava(),320,1010,.75,.5);put(P.elma(),345,1140,.8,0,'spin');put(P.elma(0x7fb84a),110,660,.7,0,'spin');put(P.elma(0xffc531),40,880,.75,0,'spin');
-  rg(205,815,11,kPal);rg(215,1235,8,(i,n)=>i==n-1?0xfff0d2:i%3==2?0xfff0d2:0xe8705a);rg(215,372,8,(i,n)=>i==n-1?0xfff0d2:i%3==1?0x8fc4b4:0x5fa89d);
+  rg(205,815,11,kPal);rg(215,1235,8,(i,n)=>i==n-1?0xd8c3a2:i%3==2?0xd6c09f:0xc49d85);rg(215,372,8,(i,n)=>i==n-1?0xd8c3a2:i%3==1?0xc4bb9c:0xaeaa8e);
   put(P.tezgah(10),-190,230,1);put(P.dolap(),-150,640,1,.8);put(P.sandalye(),-120,1080,1,.8);put(P.ocak(),560,300,1);put(P.cop(),520,760,1.1);put(P.sut(),500,1160,1.1)}
  else{put([...P.cit(60),...(E.REG[3]?door:[])],195,150,1,0,0);nap(s,KO[2],334,925,-.25);put(P.agac(),40,330,.62);put(P.kulube(),338,420,.72,-.4);put(P.cali(),356,640,.8);put(P.cicek(),70,560,1);put(P.cicek(0xf6a0b4),50,985,.9);put(P.sulama(),70,1085,.8,.5);put(P.mantar(),338,1120,1);put(P.tas(),52,880,.8);put(P.cicek(0x9a7ad0),318,1030,.9);put(P.cicek(0xffa53c),70,700,.9);
   for(const [x,y,w,a] of [[205,815,14,.2],[215,1235,10.5,-.15],[210,372,10,.1]]){const b=blanket(w);const [X,Z]=mp(x,y);b.position.set(X,0,Z);b.rotation.y=a;s.add(b)}
