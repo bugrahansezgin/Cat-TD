@@ -1,0 +1,251 @@
+/* PROTOTYPE - NOT FOR PRODUCTION
+   Ezik Kule arayüzü: Cozy UI Pack DEMO (dobo_ui) görselleri, ui/ klasöründe. Vitrin: design-system.html
+   Görseller 9 parçaya bölünür: köşeler bozulmaz, yalnız orta kısım uzar. */
+
+:root{
+  --ink:#5a2a22; --line:#9c4f3e; --cream:#fffeea; --wood:#dd9a78; --wood-dark:#c97b60;
+  --coral:#f95f66; --coral-dark:#a3123a; --blue:#0f97bd; --gold:#ffc24d; --deep:#7d4336;
+}
+
+/* ---------- düğmeler: --img görsel, --cut kesim, --w ekrandaki kenar kalınlığı ---------- */
+.btn,.go,#cards button,#nav button,#lx,#quit,#again,#retry,.box,.panel,#faint{
+  --img:url(ui/btn_white.png); --cut:24 56 34 76; --w:12px 28px 17px 38px; --fill:var(--cream);
+  background:linear-gradient(var(--fill),var(--fill)) center/calc(100% - 10px) calc(100% - 10px) no-repeat!important; /* parça aralarındaki ince çizgileri kapatır */
+  border:1px solid transparent; border-radius:14px; box-shadow:none;
+  border-image:var(--img) var(--cut) fill / var(--w) stretch;
+  color:var(--ink);
+}
+.go,.btn.primary{--img:url(ui/btn_red.png);--fill:var(--coral);color:#fff;text-shadow:0 2px 0 var(--coral-dark)}
+.btn.wood,#nav button,#lx,#quit,#again{--img:url(ui/btn_wood.png);--fill:var(--wood);color:var(--ink)!important}
+#nav button.on,.btn.on{--img:url(ui/btn_white.png);--fill:var(--cream)}
+.btn:disabled,.go:disabled{--img:url(ui/grey.png);--cut:60 100 64 110;--w:16px 27px 17px 29px;--fill:#d8d2d2;color:#6b5a58;text-shadow:none;cursor:default}
+
+.btn,.go,#cards button,#nav button,#hud button,#map button,#cols button,#lx,#quit,#again,#retry{
+  transition:transform .07s ease-out,filter .15s;-webkit-tap-highlight-color:transparent}
+.btn:enabled:hover,.go:enabled:hover,#cards button:hover,#nav button:hover,#hud button:hover,#map button:enabled:hover,#cols button:hover,#lx:hover,#quit:hover,#again:hover,#retry:hover{filter:brightness(1.04)}
+.btn:enabled:active,.go:enabled:active,#cards button:active,#nav button:active,#hud button:active,#map button:enabled:active,#cols button:active,#lx:active,#quit:active,#again:active,#retry:active{
+  transform:translateY(4px);filter:brightness(.93);box-shadow:none}
+
+/* alt kenardaki dudak yüzünden yazı biraz yukarıda durur */
+.go,.btn{min-height:52px;padding:6px 26px 13px}
+#lx,#quit,#again,#retry{min-height:50px;padding:5px 24px 12px!important;font-weight:800}
+#retry{margin:10px 0 0 6px}
+#nav button{flex:1 1 0;min-height:50px;padding:4px 4px 11px;font-size:16px}
+
+/* ---------- üst ve alt bar: ahşap tahta ---------- */
+#top,#nav,.plank{background:none;border:1px solid transparent;border-image:url(ui/plank.png) 36 300 40 300 fill / 11px 90px 12px stretch}
+#top,.plank{color:var(--ink);padding:10px 20px 12px}
+#nav{gap:10px;padding:12px 14px 16px}
+
+/* ---------- harita ---------- */
+#map button{height:75px;border:0;background:url(ui/round_white.png) center/100% 100% no-repeat;box-shadow:none;color:var(--ink);padding:0 0 9px}
+#map button.now{background:url(ui/round_white.png) center/100% 100% no-repeat;color:#c8283f;box-shadow:0 0 0 7px var(--gold)}
+#map button:disabled{background:url(ui/round_wood.png) center/100% 100% no-repeat;box-shadow:none;color:#7d4336;filter:saturate(.6)}
+#map .s{top:68px}
+
+/* ---------- yetenek ağacı ---------- */
+#tree{background:var(--deep);color:var(--cream)}
+#cols button{height:82px;border:0;border-radius:18px;padding:10px 10px 14px;background:url(ui/slot.png) center/100% 100% no-repeat}
+#cols button.got{background:url(ui/slot_on.png) center/100% 100% no-repeat}
+#cols button+button::before{background:var(--line)}
+#cols button.got+button::before{background:var(--gold)}
+#cols em{background:var(--cream);border:2px solid var(--line);right:-10px}
+#det{color:var(--ink);box-shadow:none}
+
+/* ---------- pencereler ve kartlar ---------- */
+.veil{background:#3a1a14d0}
+.box,.panel{--w:14px 33px 20px 45px;padding:18px 20px 26px}
+#faint{padding:14px 18px 22px}
+/* üç kart yan yana: üstte simge, altında ad ve açıklama */
+#cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(660px,100%)}
+#cards button{--w:12px 20px 17px 24px;grid-template-columns:1fr;justify-items:center;align-content:start;gap:8px;text-align:center;padding:38px 10px 24px;font-size:15px;line-height:1.25}
+#cards svg{width:60px;height:60px}
+#cards b{font-size:18px;margin-bottom:5px}
+#cards button.rare{--img:url(ui/card_red.png);--cut:90 100 62 110;--w:36px 26px 24px 30px;padding-top:7px}
+#cards button.rare::before{content:"Nadir";color:#fff;font-weight:800;font-size:16px;line-height:23px;text-shadow:0 2px 0 var(--coral-dark)}
+@media (min-width:600px){#cards{gap:16px}#cards button{padding:42px 18px 28px;font-size:17px}#cards button.rare{padding-top:7px}#cards button.rare::before{margin-bottom:4px}#cards svg{width:84px;height:84px}#cards b{font-size:22px}}
+
+/* ---------- oyun içi göstergeler ---------- */
+.pill{background:none;border:1px solid transparent;border-radius:18px;padding:4px 13px 8px;color:var(--ink);
+  border-image:url(ui/pill_white.png) 70 94 80 104 fill / 17px 22px 19px 25px stretch}
+#hud button{width:auto;min-width:44px;height:50px;border:0;border-radius:50%;padding:0 0 7px;background:url(ui/round_white.png) center/100% 100% no-repeat;color:var(--ink);font-size:14px}
+#hud button svg,#hud button path{fill:var(--ink)}
+.bar{background:var(--ink);border:3px solid var(--line);box-shadow:none}
+.bar i{background:var(--coral);box-shadow:inset 0 5px 0 #ffffff40,inset 0 -4px 0 #00000026}
+.bar b{text-shadow:0 1px 2px #000a}
+#xp i{background:var(--blue)}#boss i{background:#a59a9c}
+.hp{gap:0}.hp img{width:38px;margin:-6px -12px -6px 0;position:relative;z-index:1}.hp .bar{flex:1}
+#toast span{background:var(--ink);color:var(--cream);border:3px solid var(--line)}
+#chp{background:var(--ink)}
+.scr h2,.title{text-shadow:0 3px 0 #0006}
+
+/* ---------- Yavrular sekmesi ---------- */
+#kits{display:grid;gap:12px;width:min(440px,calc(100% - 24px));margin:16px auto 100px}
+#kits .kit{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;text-align:left;width:100%;padding:12px 14px 20px}
+#kits .dot{width:36px;height:36px;border-radius:50%;border:3px solid var(--line)}
+#kits b{font-size:20px}#kits em{font-style:normal;font-size:13px}#kits p{margin:0;font-size:14px}
+#kits .go{font-size:16px;padding:4px 14px 11px}
+
+/* ---------- bildirim üstte, göstergelerin hemen altında ---------- */
+#toast{position:static;margin-top:4px}
+
+/* ---------- kedinin üstündeki durum etiketi ---------- */
+#tag{position:fixed;left:0;top:0;display:grid;gap:3px;justify-items:center;pointer-events:none;white-space:nowrap}
+#tag span{font-size:14px;font-weight:800;line-height:1.2;padding:2px 10px;border-radius:12px;border:2px solid var(--cream);color:#fff}
+#tag .ra{background:#d2481c}#tag .we{background:#1273b8}#tag .sh{background:#2c6f9e}#tag .cl{background:#a35a00}
+
+/* ---------- tamamlanan yetenek ---------- */
+#cols .tick{position:absolute;right:-11px;bottom:-9px;width:32px;height:32px;border-radius:50%;background:#3d9a4a;border:3px solid var(--cream);display:grid;place-items:center}
+#cols .tick svg{width:20px;height:20px;opacity:1}
+#cols .tick path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- boss uyarısı: saniyede bir kez yanıp söner ---------- */
+#warn{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;color:#fff}
+#warn::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#d0142888,#a00a1ee0);animation:alarm .93s ease-in-out infinite}
+#warn canvas{width:min(46vw,230px);height:auto;border-radius:50%;border:6px solid #fff;animation:pop .35s ease-out}
+#warn strong{font-size:clamp(40px,12vw,84px);font-weight:800;line-height:1.05;text-shadow:0 5px 0 #5c0714;margin-top:10px;animation:pop .35s ease-out}
+#warn span{font-size:24px;font-weight:800;text-shadow:0 2px 0 #5c0714}
+@keyframes alarm{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes pop{from{transform:scale(.4);opacity:0}70%{transform:scale(1.1)}to{transform:none;opacity:1}}
+
+/* ---------- Çılgın an düğmesi: halka doldukça hazır olur ---------- */
+#rage{--p:0%;position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(26px,env(safe-area-inset-bottom));width:88px;height:88px;border:0;border-radius:50%;padding:10px;touch-action:none;-webkit-tap-highlight-color:transparent;
+  background:radial-gradient(circle,#8a6a62 0 56%,var(--line) 57% 61%,#0000 62%),conic-gradient(var(--gold) var(--p),var(--ink) 0);box-shadow:0 5px 0 #3a1a1480}
+#rage[hidden]{display:none}
+#rage svg{width:52px;height:52px;opacity:.55;display:block;margin:auto}
+#rage.full,#rage.on{background:radial-gradient(circle,var(--coral) 0 56%,var(--line) 57% 61%,#0000 62%),conic-gradient(var(--gold) var(--p),var(--ink) 0)}
+#rage.full svg,#rage.on svg{opacity:1}
+#rage.full{animation:ready 1s ease-in-out infinite}
+#rage.full:active{transform:translateY(4px);animation:none;box-shadow:none}
+@keyframes ready{50%{transform:scale(1.09)}}
+@media (prefers-reduced-motion:reduce){#rage.full{animation:none}}
+
+
+/* ================= ANA MENÜ ================= */
+#menu{background:#d99657 radial-gradient(ellipse at 50% 40%,#ffd79a66,#0000 60%) fixed;padding:0}
+#menu::before{content:"";position:fixed;inset:0;pointer-events:none;background:
+  radial-gradient(ellipse at 50% 45%,#0000 55%,#5a2a2266),
+  repeating-linear-gradient(0deg,#0000 0 60px,#9c5c2e88 60px 63px,#ffe0ad55 63px 65px),
+  repeating-linear-gradient(90deg,#0000 0 318px,#9c5c2e55 318px 321px)}
+#menu>*{z-index:1}
+#tree,#kits{position:relative}
+#top{z-index:3}
+#top h1{flex:1;text-align:left}
+#purse{display:flex;gap:8px}
+.cn{display:inline-flex;align-items:center;gap:6px;background:var(--cream);border:2px solid var(--line);border-radius:14px;padding:2px 10px;font-size:16px}
+.cn u{text-decoration:none;display:none}
+.fi{width:26px;height:19px;flex:none;vertical-align:-3px}
+.go .fi{margin-right:7px}
+#ses{width:44px;height:44px;border:0;border-radius:50%;padding:0 0 5px;background:url(ui/round_white.png) center/100% 100% no-repeat;display:grid;place-items:center;flex:none}
+#ses svg{width:24px;height:24px}
+#nav button{display:flex;align-items:center;justify-content:center;gap:7px;position:relative}
+#nav svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+#dotk{position:absolute;right:6px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--coral);border:2px solid var(--cream)}
+
+/* harita düğümleri */
+#map{margin-bottom:230px}
+#map button:enabled{filter:drop-shadow(0 5px 3px #5a2a2255)}
+#map button:disabled{filter:none;opacity:1;color:#8a5644}
+#map button .lk{position:absolute;right:2px;bottom:4px;width:24px;height:24px}
+#map button.now{animation:nowp 1.6s ease-in-out infinite}
+@keyframes nowp{50%{box-shadow:0 0 0 11px #ffc24d88}}
+
+/* sıradaki bölüm kartı ve yavrular */
+#nextc{position:fixed;left:10px;right:10px;bottom:84px;width:auto;max-width:460px;margin:0 auto;display:grid;grid-template-columns:78px 1fr auto;gap:12px;align-items:center;text-align:left;padding:10px 16px 20px;z-index:2}
+#nextc img{width:78px;height:78px;border-radius:18px;border:3px solid var(--line);display:block}
+#nextc small{display:block;font-size:13px}#nextc b{display:block;font-size:20px;font-weight:800;line-height:1.15}
+#nextc .sr{display:block;height:24px;margin-top:2px}
+#nextc .go{padding:6px 24px 13px;font-size:21px}
+#crew{display:none}
+@media (min-width:1000px){
+  .cn u{display:inline}
+  #nextc{left:calc(50% - 560px);right:auto;bottom:auto;top:50%;transform:translateY(-54%);width:290px;grid-template-columns:1fr;text-align:center;padding:20px 22px 30px;justify-items:center}
+  #nextc img{width:200px;height:200px;border-radius:30px;border-width:5px}
+  #nextc b{font-size:26px}#nextc small{font-size:16px}#nextc .go{width:100%;font-size:26px;min-height:62px}
+  #crew{display:block;position:fixed;left:calc(50% + 270px);top:50%;transform:translateY(-54%);width:290px;padding:18px 20px 30px;z-index:2}
+  #crew>b{font-size:22px;font-weight:800}
+  #crew .cr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+  #crew img{width:100%;border-radius:16px;border:3px solid var(--line);display:block}
+  #crew small{font-size:15px}
+  #map{margin-bottom:110px}
+  #nav button{flex:0 1 230px;font-size:18px}
+}
+
+/* ================= YETENEKLER ================= */
+#tree{background:none;padding:16px 10px 270px;min-height:0}
+#cols{gap:8px;width:min(100%,560px);align-items:start}
+#cols>div{border-radius:22px;padding:8px 4px 18px;border:3px solid #0003;box-shadow:inset 0 4px 0 #ffffff26,0 6px 0 #5a2a2255}
+#cols .c0{background:#c4524a}#cols .c1{background:#2b7f86}#cols .c2{background:#5f8a45}
+#cols h2{font-size:21px;margin:0 0 6px;color:#fffeea}
+.node{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:4px}
+.node+.node{margin-top:18px}
+.node+.node::before{content:"";position:absolute;top:-19px;width:8px;height:24px;border-radius:4px;background:#0000003d}
+.node.got+.node::before{background:var(--gold)}
+#cols .node button{width:70px;height:76px;margin:0;padding:9px 9px 13px}
+#cols button+button::before{content:none}
+#cols button.lock>svg:first-child{opacity:.45;filter:grayscale(.7)}
+#cols button.lock svg.lk{position:absolute;right:-7px;bottom:-3px;width:27px;height:27px;opacity:1}
+#cols button.buyable{animation:buyp 1.8s ease-in-out infinite}
+@keyframes buyp{50%{filter:brightness(1.12) drop-shadow(0 0 9px #ffd65a)}}
+#cols button.sel{outline:4px solid var(--cream);outline-offset:1px}
+.nm{font-size:14px;font-weight:800;line-height:1.1;color:#fffeea;text-shadow:0 1px 2px #0007;text-align:center}
+.pips{display:inline-flex;gap:4px;vertical-align:middle}
+.pips i{width:11px;height:11px;border-radius:50%;background:#0000004d;border:2px solid #fffeea}
+.pips i.on{background:var(--gold)}
+.box .pips i{border-color:var(--line);background:#eadcc8}.box .pips i.on{background:var(--gold)}
+#det{display:grid;grid-template-columns:60px 1fr auto;gap:4px 12px;align-items:center;text-align:left;bottom:84px;padding:12px 16px 22px}
+#det .di svg{width:60px;height:60px;display:block}
+#det b{font-size:20px;line-height:1.1;margin-right:8px}#det p{margin:3px 0 0;font-size:15px;line-height:1.25}
+#det .go{padding:6px 16px 13px;font-size:17px;max-width:130px;line-height:1.1}
+#det small{grid-column:1/-1;text-align:right;font-size:13px}
+@media (min-width:1000px){
+  #tree{display:flex;justify-content:center;align-items:flex-start;gap:28px;padding:22px 20px 120px}
+  #tree[hidden]{display:none!important}
+  #cols{width:620px;margin:0;gap:14px}
+  .node+.node{margin-top:13px}.node+.node::before{top:-14px;height:18px}
+  .nm{font-size:16px}#cols>div{padding-bottom:14px}
+  #det{position:sticky;top:96px;left:auto;right:auto;bottom:auto;margin:0;width:310px;grid-template-columns:1fr;justify-items:center;text-align:center;padding:24px 24px 34px;gap:10px}
+  #det .di svg{width:120px;height:120px}
+  #det b{font-size:26px;display:block;margin:0 0 4px}#det p{font-size:18px;margin-top:8px}
+  #det .go{max-width:none;width:100%;font-size:21px;min-height:58px}#det small{text-align:center;font-size:15px}
+}
+
+/* ================= YAVRULAR ================= */
+#kits{margin-bottom:110px}
+#kits .kit{grid-template-columns:76px 1fr auto;gap:12px;padding:18px 16px 26px}
+#kits .kit img{width:76px;height:76px;border-radius:18px;border:3px solid var(--line);display:block}
+#kits b{margin-right:8px}
+#kits .l3{font-size:13px;opacity:.75}#kits .l3.on{opacity:1;font-weight:800}
+#kits .lk{width:34px;height:34px}
+@media (min-width:1000px){#kits{width:900px;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}#kits .kit img{width:100px;height:100px}#kits .kit{grid-template-columns:100px 1fr auto}#kits p{font-size:16px}#kits .l3{font-size:14px}}
+
+/* ================= YENİ YAVRU ================= */
+#meet{z-index:6}
+#meet .box{width:min(380px,100%);padding:22px 26px 32px;display:grid;justify-items:center;gap:8px;animation:pop .35s ease-out}
+#meet img{width:190px;height:190px;border-radius:32px;border:5px solid var(--line)}
+#meet b{font-size:32px;font-weight:800;line-height:1}
+#meet p{margin:0;font-size:19px;line-height:1.3}
+#meet small{font-size:15px}
+#meet .go{margin-top:6px;min-width:200px}
+
+@media (max-width:999px){
+  #top h1{font-size:23px;white-space:nowrap}#top{padding:8px 14px 11px}
+  .cn{padding:2px 8px;font-size:15px}
+  #nav button{flex-direction:column;gap:0;font-size:14px;line-height:1.15;padding:5px 4px 11px;min-height:56px}
+  #nextc,#det{bottom:92px}
+}
+#cols .tick{right:-13px;bottom:0}
+
+/* ---------- bölge sekmeleri, kapı, yaratık tanıtımı ---------- */
+#regs{position:sticky;top:76px;z-index:3;display:flex;justify-content:center;gap:6px;padding:8px 10px 0;height:0;overflow:visible}
+#regs[hidden]{display:none}
+#regs button{height:44px;min-width:84px;padding:0 14px 3px;border-radius:14px;border:3px solid var(--line);background:var(--wood);color:var(--ink);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:5px;box-shadow:0 3px 0 #5a2a2255}
+#regs button.on{background:var(--cream)}
+#regs button:disabled{background:#c9a48f;color:#6b3f33;cursor:default}
+#regs .lk{width:18px;height:18px}
+#map .door{position:absolute;left:50%;top:4.6%;transform:translateX(-50%);width:112px;text-align:center;font-size:13px;line-height:1.1;font-weight:600;color:var(--ink);cursor:pointer}
+#map .door b{display:block;font-size:20px;font-weight:800}
+.yeni{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;text-align:left;margin:0 0 10px}
+.yeni img{width:72px;height:72px;border-radius:16px;border:3px solid var(--line);display:block}
+.yeni b{display:block;font-size:19px;font-weight:800;line-height:1.1}.yeni span{line-height:1.25}
+#lvl .box .hava{margin:0 0 12px;text-align:left;font-size:15px;line-height:1.3;padding:7px 12px;border-radius:12px;background:#f2d9a8;color:var(--ink)}

@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- PROTOTYPE - NOT FOR PRODUCTION: Ezik Kule design system vitrini -->
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ezik Kule design system</title>
+<style>
+body{margin:0;padding:24px 20px 60px;background:#dd9d5c;color:#5a2a22;font:600 16px/1.4 "Baloo 2","Trebuchet MS",sans-serif}
+main{max-width:720px;margin:auto}h1{font-size:34px;margin:0}h2{margin:36px 0 14px}
+button{font:800 18px "Baloo 2","Trebuchet MS",sans-serif;cursor:pointer}
+.set{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.sw{width:96px;height:64px;border:3px solid #9c4f3e;border-radius:12px;display:grid;place-items:end center;font-size:13px}
+.sw span{background:#fffeea;border-radius:6px;padding:0 5px;margin-bottom:4px}
+.pill{font-weight:800}
+.bar{position:relative;height:26px;border-radius:13px;overflow:hidden;margin-bottom:18px}
+.bar i{position:absolute;inset:0;transform-origin:0 0}.bar b{position:relative;display:block;text-align:center;color:#fff;font-size:14px;line-height:20px}
+code{background:#fffeea;border-radius:5px;padding:0 5px}
+</style><link rel="stylesheet" href="ui.css"></head><body><main>
+<h1>Ezik Kule design system</h1>
+<p>Görseller: Cozy UI Pack DEMO, dobo_ui (dobo-ui.itch.io), <code>ui/</code> klasöründe. Kurallar <code>ui.css</code> dosyasında.</p>
+
+<h2>Renkler</h2>
+<div class="set">
+ <div class="sw" style="background:var(--ink)"><span>ink</span></div>
+ <div class="sw" style="background:var(--line)"><span>line</span></div>
+ <div class="sw" style="background:var(--cream)"><span>cream</span></div>
+ <div class="sw" style="background:var(--wood)"><span>wood</span></div>
+ <div class="sw" style="background:var(--coral)"><span>coral</span></div>
+ <div class="sw" style="background:var(--blue)"><span>blue</span></div>
+ <div class="sw" style="background:var(--gold)"><span>gold</span></div>
+</div>
+
+<h2>Butonlar</h2>
+<div class="set">
+ <button class="btn primary">Oyna</button><button class="btn wood">Haritaya dön</button><button class="btn">Tekrar oyna</button><button class="btn" disabled>Kilitli</button>
+</div>
+<p><code>primary</code> ekrandaki tek ana eylem, <code>wood</code> geri ve gezinme, sade beyaz ikincil eylem ve seçili sekme.</p>
+
+<h2>Panel</h2>
+<div class="panel"><b style="font-size:22px">Yuva kurtuldu!</b><p>2 yeni yıldız, 30 balık ödül.</p><button class="btn primary">Sonraki bölüm</button></div>
+
+<h2>Haplar</h2>
+<div class="set"><span class="pill">Dalga 2/5</span><span class="pill">1:24</span><span class="pill">117 balık</span></div>
+
+<h2>Çubuklar</h2>
+<div class="bar"><i style="transform:scaleX(.65)"></i><b>Yuva 65/100</b></div>
+<div class="bar"><i style="background:var(--blue);transform:scaleX(.4)"></i><b>Balık çubuğu 6/14</b></div>
+
+<h2>Biçim</h2>
+<p>Görseller 9 parçaya bölünür, köşeler bozulmaz. Dokunma alanı en az 44px, basınca 4px aşağı iner, basma süresi 0,07 sn.</p>
+</main></body></html>

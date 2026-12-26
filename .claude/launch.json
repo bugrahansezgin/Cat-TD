@@ -1,0 +1,33 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ezik-kule",
+      "runtimeExecutable": "C:\\Program Files\\Blender Foundation\\Blender 5.3\\5.3\\python\\bin\\python.exe",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8137",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "prototypes/ezik-kule"
+      ],
+      "port": 8137
+    },
+    {
+      "name": "ezik-kule-telefon",
+      "runtimeExecutable": "C:\\Program Files\\Blender Foundation\\Blender 5.3\\5.3\\python\\bin\\python.exe",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8140",
+        "--bind",
+        "0.0.0.0",
+        "--directory",
+        "prototypes/ezik-kule"
+      ],
+      "port": 8140
+    }
+  ]
+}

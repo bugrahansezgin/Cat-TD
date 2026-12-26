@@ -1,0 +1,130 @@
+<!doctype html>
+<!-- PROTOTYPE - NOT FOR PRODUCTION
+     Ezik Kule ayar masası: solda oyun ya da galeri, sağda atmosfer ayarları.
+     Efektler ve oyunun geçerli değerleri atmosfer.js içindedir; panel onları açık oyunda geçici olarak değiştirir. -->
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ezik Kule ayar masası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#5a2a22;--line:#d9b48f;--cream:#fffeea;--soft:#f8ead0;--wood:#dd9a78;--coral:#d63f4b;--teal:#1c7f7c}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template-columns:minmax(0,1fr) clamp(262px,41vw,372px);background:#4a2a20;color:var(--ink);font:600 15px/1.35 "Baloo 2","Trebuchet MS",sans-serif}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+#sol{display:flex;flex-direction:column;min-width:0;min-height:0}
+#bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;background:var(--wood)}
+#bar button,#bar select,.b{min-height:38px;border:2px solid #9c4f3e;border-radius:10px;background:var(--cream);padding:0 12px}
+#bar button[aria-pressed=true]{background:var(--teal);border-color:#0d5250;color:#fff}
+#bar .ara{flex:1}
+#bar label{display:flex;gap:6px;align-items:center;min-height:38px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--teal);margin:0}
+#yer{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}
+#oyun{width:100%;height:100%;border:0;display:block;background:#e2a562}
+#yer.tel #oyun{width:min(100%,calc((100vh - 90px)*.462));max-width:430px;height:calc(100% - 24px);border-radius:24px}
+#durum{padding:5px 12px;background:#38201a;color:#ffe9c9;font-size:14px;min-height:29px}
+#pan{display:flex;flex-direction:column;min-height:0;background:var(--cream);border-left:3px solid #9c4f3e}
+#pan header{padding:12px 16px 10px;background:var(--soft);border-bottom:2px solid var(--line)}
+h1{font-size:21px;line-height:1.2;margin:0 0 8px;font-weight:800}
+#hazir{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#hazir .b{padding:0 4px;font-size:14px}
+#sek{display:grid;grid-template-columns:repeat(4,1fr);background:var(--soft);border-bottom:2px solid var(--line)}
+#sek button{min-height:44px;border:0;border-bottom:4px solid transparent;background:none}
+#sek button[aria-selected=true]{border-color:var(--coral);font-weight:800;background:var(--cream)}
+#liste{flex:1;overflow-y:auto;padding:4px 16px 20px;scrollbar-gutter:stable}
+.grup{padding:12px 0;border-bottom:1px solid var(--line)}
+.grup:last-child{border:0}
+.bas{display:flex;align-items:center;gap:8px;min-height:32px}
+.bas label{flex:1;display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800;cursor:pointer}
+.bas .b{min-height:32px;font-size:14px}
+.not{margin:2px 0 4px;font-size:13.5px;color:#7d4a3b}
+.sat{display:grid;grid-template-columns:1fr auto 30px;align-items:center;column-gap:8px;margin-top:6px}
+.sat output{font-variant-numeric:tabular-nums}
+.sat input{grid-column:1/-1;width:100%;height:24px;margin:0;accent-color:var(--coral);cursor:pointer}
+.sat button{width:30px;height:28px;border:0;background:none;font-size:18px;padding:0;border-radius:8px}
+.sat button:hover{background:var(--soft)}
+.kapali .sat{opacity:.45}
+#pan footer{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 16px;background:var(--soft);border-top:2px solid var(--line)}
+#pan footer .b:first-child{background:var(--coral);border-color:#8d1f2b;color:#fff}
+#kopya{grid-column:1/-1;width:100%;height:90px;font:13px/1.4 Consolas,monospace}
+@media(max-width:760px){#liste{padding:4px 10px 20px}#pan header{padding:10px}#pan footer{padding:10px;gap:6px}#hazir .b,#pan footer .b{padding:0 2px;font-size:13px;line-height:1.1}#sek button{padding:0;font-size:14px}#bar{padding:6px;gap:6px}#bar button,#bar select{padding:0 8px;font-size:14px}}
+@media(max-width:520px){body{grid-template:55vh minmax(0,1fr)/1fr}#pan{border-left:0;border-top:3px solid #9c4f3e}}
+</style></head><body>
+<section id="sol" aria-label="Oyun">
+ <div id="bar">
+  <button data-src="oyun" aria-pressed="true">Oyun</button><button data-src="galeri" aria-pressed="false">Galeri</button>
+  <select id="bol" aria-label="Bölüm"></select>
+  <label><input type="checkbox" id="olmez" checked>Yuva yıkılmasın</label>
+  <span class="ara"></span>
+  <button id="tel" aria-pressed="false">Telefon boyu</button><button id="yenile">Yenile</button>
+ </div>
+ <div id="yer"><iframe id="oyun" title="Ezik Kule" allow="autoplay"></iframe></div>
+ <div id="durum" role="status">Yükleniyor</div>
+</section>
+<aside id="pan" aria-label="Ayarlar">
+ <header><h1>Atmosfer ayarları</h1><div id="hazir"></div></header>
+ <div id="sek" role="tablist"></div>
+ <div id="liste"></div>
+ <footer><button class="b" id="kop">Ayarları kopyala</button><button class="b" id="kars">Basılı tut: oyundaki</button><textarea id="kopya" readonly hidden aria-label="Ayar metni"></textarea></footer>
+</aside>
+<script src="atmosfer.js?v=4"></script>
+<script>
+'use strict';
+const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const {SEK,GR,ILK}=window.ATMOS;
+const HAZIR={'Oyundaki':[{},{}],
+ 'Sıcak akşam':[{bul:1,golge:1,isin:1,kenar:1,toz:1,ates:1,esne:1,kalp:1,menu:1,bog:1,ort:1},{isi:3,serin:-1,doy:1.15,blm:.75,esik:1,aks:.55,gun:.85,dol:1.4,ark:1.4,hz:.5,atm:.4,osm:.5,osc:.25}],
+ 'Yağmurlu gün':[{bul:1,golge:1,yag:1,halka:1,ruz:1,esne:1,kalp:1,menu:1,bog:1,ort:1},{isi:.6,serin:1.6,doy:.95,gun:.65,dol:1.8,blm:.55,vin:.3,osm:.3,osy:.6}]};
+const KEY='ezik-kule-ayar',kur=(ac={},v={})=>({ac:{...ILK.ac,...ac},v:{...ILK.v,...v}});
+let A=kur(),kars=false;
+try{const q=JSON.parse(localStorage.getItem(KEY)||'{}');A=kur();
+ for(const k in ILK.ac)if(typeof q.ac?.[k]=='boolean')A.ac[k]=q.ac[k];
+ for(const g of GR)for(const p of g[4])if(Number.isFinite(q.v?.[p[0]]))A.v[p[0]]=clamp(q.v[p[0]],p[3],p[4])}catch(e){}
+/* ---------- oyuna bağlanma: efektlerin kendisi atmosfer.js içinde, oyunla ortak ---------- */
+let B=null;
+const bul=w=>{try{if(w.__game)return w;for(let i=0;i<w.frames.length;i++){const q=bul(w.frames[i]);if(q)return q}}catch(e){}return null};
+const uygula=()=>{if(B)B.ayarla(kars?ILK:A)};
+const kaydet=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}uygula()};
+
+/* ---------- sol taraf ---------- */
+const SRC={oyun:'index.html?acik&gemini&gfx=1',galeri:'index.html?galeri&gfx=1'};let src='oyun',basla=false,yuklu=false;$('oyun').onload=()=>yuklu=true;
+const bolge=['Salon','Mutfak','Bahçe'];
+$('bol').innerHTML=bolge.map((b,r)=>`<optgroup label="${b}">${Array.from({length:10},(_,i)=>`<option value="${r*10+i+1}">${b}, bölüm ${r*10+i+1}</option>`).join('')}</optgroup>`).join('');
+const ac=k=>{src=k;B=null;yuklu=false;basla=k=='oyun';$('durum').textContent='Yükleniyor';$('oyun').src=SRC[k];for(const b of document.querySelectorAll('[data-src]'))b.setAttribute('aria-pressed',b.dataset.src==k);$('bol').hidden=$('olmez').parentNode.hidden=k!='oyun'};
+for(const b of document.querySelectorAll('[data-src]'))b.onclick=()=>ac(b.dataset.src);
+$('yenile').onclick=()=>ac(src);
+$('bol').onchange=()=>{if(B){B.g.start(+$('bol').value);$('oyun').contentWindow.focus()}};
+$('tel').onclick=()=>$('tel').setAttribute('aria-pressed',$('yer').classList.toggle('tel'));
+setInterval(()=>{if(!yuklu)return;const w=bul($('oyun').contentWindow);if(!w){B=null;return}
+ if(!w.__atmos)return;if(B!==w.__atmos){B=w.__atmos;uygula();if(basla){basla=false;B.g.start(+$('bol').value)}}
+ B.olmez=$('olmez').checked},120);
+setInterval(()=>{if(!B)return;const st=B.g.G.st,n=[];
+ if(st=='menu')n.push('Harita ekranı: ışık ve hareket ayarları bölüm içinde görünür');else n.push('Bağlı, saniyede '+Math.round(B.fps)+' kare');
+ if(st!='menu'&&B.end&&B.V.bm>0&&B.end.uniforms.dofOn.value<.5)n.push('Bilgisayar yavaşladığı için oyun bulanıklığı kapattı');
+ if(B.sesGec)n.push('Ses ayarları için Yenile’ye bas');else if(!B.au)n.push('Ses ilk tıklamada başlar');
+ if(B.eksik.size)n.push('Oyun kodu değişmiş, bazı efektler çalışmaz');$('durum').textContent=n.join('. ')+'.'},700);
+
+/* ---------- sağ panel ---------- */
+let sek=0;const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},yaz=(v,d)=>v.toFixed(d>=1?0:d>=.1?1:2).replace('.',',');
+const dene={esne(){const g=B.g;B.esnet(g.cat);for(const f of g.floors)B.esnet(f);for(const e of g.foes)B.esnet(e.m)},kalp(){const c=B.g.cat.position;B.sac('kalp',c.x,2,c.z,7);B.sac('yildiz',c.x-1.6,1.6,c.z,5);B.sac('puf',c.x+1.6,.8,c.z,6)},parca(){const c=B.g.cat.position;B.g.burst(c.x,1.4,c.z,0xffc24d,24,5)},bog(){if(B.au)B.au.dene=performance.now()+3000}};
+const ciz=()=>{$('sek').replaceChildren(...SEK.map(([ad],i)=>{const b=el('button','',ad);b.setAttribute('role','tab');b.setAttribute('aria-selected',i==sek);b.onclick=()=>{sek=i;ciz();$('liste').scrollTop=0};return b}));
+ $('liste').replaceChildren(...SEK[sek][1].map(([k,ad,not,,ps,dn])=>{const d=el('div','grup'),h=el('div','bas'),l=el('label'),c=el('input');c.type='checkbox';c.checked=A.ac[k];const kap=()=>d.classList.toggle('kapali',!A.ac[k]);
+  const acik=()=>{A.ac[k]=c.checked=true;kap()};
+  c.onchange=()=>{A.ac[k]=c.checked;kap();kaydet()};l.append(c,ad);h.append(l);
+  if(dn){const b=el('button','b','Dene');b.onclick=()=>{if(!A.ac[k]){acik();kaydet()}if(B)dene[dn]()};h.append(b)}
+  d.append(h);if(not)d.append(el('p','not',not));
+  for(const [p,pad,vs,mn,mx,ad2] of ps){const s=el('div','sat'),t=el('span','',pad),o=el('output'),r=el('button','','↺'),i=el('input');i.type='range';i.min=mn;i.max=mx;i.step=ad2;i.value=A.v[p];i.setAttribute('aria-label',ad+': '+pad);r.title='Varsayılana dön';r.setAttribute('aria-label',pad+': varsayılana dön');
+   const g=()=>{o.textContent=yaz(A.v[p],ad2);r.style.visibility=Math.abs(A.v[p]-vs)>1e-6?'':'hidden'};
+   i.oninput=()=>{A.v[p]=+i.value;if(!A.ac[k])acik();g();kaydet()};r.onclick=()=>{A.v[p]=vs;i.value=vs;g();kaydet()};g();s.append(t,o,r,i);d.append(s)}
+  kap();return d}))};
+$('hazir').replaceChildren(...Object.entries(HAZIR).map(([ad,[a,v]])=>{const b=el('button','b',ad);b.onclick=()=>{const q={};for(const k in a)q[k]=!!a[k];A=kur(q,v);kaydet();ciz()};return b}));
+const kb=$('kars'),bas=v=>{if(kars!=v){kars=v;uygula()}};kb.onpointerdown=e=>{kb.setPointerCapture(e.pointerId);bas(true)};kb.onpointerup=kb.onpointercancel=kb.onblur=()=>bas(false);kb.onkeydown=e=>{if(e.code=='Space'||e.code=='Enter'){e.preventDefault();bas(true)}};kb.onkeyup=()=>bas(false);
+/* kopyalanan metin: yalnız açık grupların değerleri, okunur adlarla */
+const metin=()=>'Ezik Kule ayarları\n'+GR.map(g=>A.ac[g[0]]?`${g[1]}: `+g[4].map(p=>`${p[1]} ${yaz(A.v[p[0]],p[5])}`).join('; '):g[3]?`${g[1]}: kapalı`:'').filter(Boolean).join('\n')+'\n'+JSON.stringify(A);
+$('kop').onclick=async()=>{const t=metin();let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){ok=false}if(!ok){$('kopya').hidden=false;$('kopya').value=t;$('kopya').select()}$('kop').textContent=ok?'Kopyalandı':'Metni seçip kopyala';setTimeout(()=>$('kop').textContent='Ayarları kopyala',1800)};
+/* paneldeki ilk tıklama da oyunun sesini başlatır */
+addEventListener('pointerup',()=>{if(B&&!B.g.ac)B.w.dispatchEvent(new B.w.Event('pointerup'))});
+ciz();ac(new URLSearchParams(location.search).get('sol')=='galeri'?'galeri':'oyun');
+window.__ayar={get A(){return A},set A(v){A=v;kaydet();ciz()},get B(){return B},HAZIR,kur};
+</script></body></html>

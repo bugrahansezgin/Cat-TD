@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- PROTOTYPE - NOT FOR PRODUCTION: ses seçme sayfası -->
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ezik Kule ses dene</title><link rel="stylesheet" href="ui.css">
+<style>
+body{margin:0;padding:20px 16px 60px;background:#dd9d5c;color:#5a2a22;font:600 16px/1.4 "Baloo 2","Trebuchet MS",sans-serif}
+main{max-width:640px;margin:auto}h1{font-size:30px;margin:0}h2{margin:28px 0 4px}h3{margin:16px 0 8px;font-size:16px}p{margin:4px 0}
+.row{display:flex;align-items:center;gap:12px;background:#fffeea;border:3px solid #9c4f3e;border-radius:14px;padding:8px 12px;margin-bottom:8px}
+.row.on{border-color:#1c7f7c;background:#e4f5ea}
+.row button{font:800 16px "Baloo 2","Trebuchet MS",sans-serif;cursor:pointer;min-height:44px;border-radius:11px;border:3px solid #9c4f3e;background:#f95f66;color:#fff;padding:0 16px}
+.row b{flex:1}.row label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}.row input{width:24px;height:24px;accent-color:#1c7f7c}
+a{color:#5a2a22}
+</style></head><body><main>
+<h1>Ses dene</h1>
+<p>Dinle, beğendiklerini işaretle. Birden çok işaretlersen oyun aralarından rastgele çalar. Seçim bu cihazda hemen kaydolur; oyunu yenileyince duyulur.</p>
+<div class="row" id="oz"><b id="ozt" style="user-select:text;-webkit-user-select:text"></b><button id="kop">Seçimimi kopyala</button></div>
+<div id="list"></div>
+<p><a href="./">Oyuna dön</a></p>
+</main><script>
+const G=[{k:'ah',t:'Kedin hasar alınca',max:.7,def:['aday/mirk2','aday/mirk3','aday/mirk4'],s:[['Mırk','aday/mirk',4],['Şaşkın miyk','aday/miyk',2],['Tıslama','aday/tis',4],['Eski sesler','ah',2]]},
+ {k:'miyav',t:'Yavru kedi',max:1,def:['aday/mini1','aday/mini2','aday/mini4'],s:[['Minik miyav','aday/mini',4],['Cıvıltı','aday/civil',4],['Eski sesler','miyav',3]]}];
+const KEY='ezik-kule-ses';let sel={};try{sel=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+if(sel.ah&&sel.ah.some(n=>/homur/.test(n)))sel.ah=[...sel.ah.filter(n=>!/homur/.test(n)),...G[0].def];let ac,now;const buf={};
+/* oyundaki gibi: baştaki sessizlik atlanır, düzeyler eşitlenir */
+const play=async(f,max)=>{ac=ac||new (window.AudioContext||webkitAudioContext)();ac.resume();
+ if(!buf[f]){const b=await ac.decodeAudioData(await (await fetch('ses/'+f+'.mp3')).arrayBuffer()),d=b.getChannelData(0),w=Math.round(b.sampleRate*.01),e=[];let top=0;for(let i=0;i+w<=d.length;i+=w){let q=0;for(let j=0;j<w;j++){q+=d[i+j]**2;top=Math.max(top,Math.abs(d[i+j]))}e.push(Math.sqrt(q/w))}const m=Math.max(...e)||1;buf[f]={b,at:Math.max(0,e.findIndex(v=>v>m*.12)-1)*.01,v:Math.min(.16/m,.9/top)}}
+ if(now)try{now.stop()}catch(e){}const q=buf[f],o=now=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime,d=Math.min(max,q.b.duration-q.at);o.buffer=q.b;g.gain.setValueAtTime(q.v,t+d*.75);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(ac.destination);o.start(t,q.at,d)};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e},L=document.getElementById('list');
+/* seçilenlerin adları: Claude'a yazmak için */
+const oz=()=>{document.getElementById('ozt').textContent=G.map(g=>{const c=sel[g.k]&&sel[g.k].length?sel[g.k]:g.def;return g.t+': '+g.s.flatMap(([t,p,n])=>Array.from({length:n},(_,i)=>[p+(i+1),t+' '+(i+1)])).filter(q=>c.includes(q[0])).map(q=>q[1]).join(', ')}).join('. ')};oz();
+document.getElementById('kop').onclick=e=>{const a=document.createElement('textarea');a.value=document.getElementById('ozt').textContent;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();e.target.textContent=ok?'Kopyalandı':'Yazıyı elle seç'};
+for(const g of G){L.append(el('h2','',g.t));const cur=new Set(sel[g.k]&&sel[g.k].length?sel[g.k]:g.def);
+ for(const [t,p,n] of g.s){L.append(el('h3','',t));for(let i=1;i<=n;i++){const f=p+i,r=el('div','row'),b=el('button','','Dinle'),l=el('label','','Oyunda'),c=el('input');c.type='checkbox';c.checked=cur.has(f);r.classList.toggle('on',c.checked);b.setAttribute('aria-label',t+' '+i+' dinle');
+  b.onclick=()=>play(f,g.max);c.onchange=()=>{c.checked?cur.add(f):cur.delete(f);if(!cur.size){cur.add(f);c.checked=true}r.classList.toggle('on',c.checked);sel[g.k]=[...cur];oz();document.getElementById('kop').textContent='Seçimimi kopyala';try{localStorage.setItem(KEY,JSON.stringify(sel))}catch(e){}};
+  l.prepend(c);r.append(b,el('b','',t+' '+i),l);L.append(r)}}}
+</script></body></html>

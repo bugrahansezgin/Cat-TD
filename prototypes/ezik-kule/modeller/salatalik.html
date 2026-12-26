@@ -1,0 +1,166 @@
+<!doctype html>
+<!-- PROTOTYPE - NOT FOR PRODUCTION: salatalık düşmanının 3D model denemesi -->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salatalık 3D</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#e4e4e2;font:14px system-ui,sans-serif;color:#3a2a20}
+canvas{display:block;touch-action:none}
+#bar{position:fixed;left:0;right:0;bottom:12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+button{font:inherit;padding:8px 14px;border-radius:10px;border:2px solid #8a5a3c;background:#fff8ec;color:inherit;cursor:pointer}
+#info{position:fixed;left:12px;top:10px;pointer-events:none}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="info">Sürükle: döndür · Tekerlek: yaklaş</div>
+<div id="bar">
+<button id="spin">Kendi dönsün</button>
+<button data-v="25">Görseldeki açı</button>
+<button data-v="0">Ön</button>
+<button data-v="90">Yan</button>
+<button data-v="180">Arka</button>
+<button id="glb">GLB indir</button>
+</div>
+<script type="module">
+import * as T from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
+
+const V=(x,y,z)=>new T.Vector3(x,y,z);
+const mat=(color,rough=.55,extra={})=>new T.MeshStandardMaterial({color,roughness:rough,envMapIntensity:.55,...extra});
+const skin=mat(0x4b7336,.46), skinV=mat(0xffffff,.46,{vertexColors:true}), brow=mat(0x34583a,.5), dimple=mat(0x34542a,.7),
+      bump=mat(0xb4c88a,.4), black=mat(0x0b0b0b,.08), line=mat(0x14200f,.6), white=new T.MeshBasicMaterial({color:0xffffff});
+const model=new T.Group();
+const add=(geo,m,pos,scale,rot)=>{const o=new T.Mesh(geo,m);if(pos)o.position.copy(pos);if(scale)o.scale.set(...scale);if(rot)o.rotation.set(...rot);o.castShadow=true;o.receiveShadow=true;model.add(o);return o};
+const ball=(r,w=20,h=14)=>new T.SphereGeometry(r,w,h);
+
+/* gövde ve kafa: tek yüzey. profil = [yarıçap, yükseklik] */
+const profile=new T.SplineCurve([[.01,.22],[.30,.25],[.46,.34],[.58,.55],[.61,.75],[.58,.95],[.58,1.13],[.63,1.26],[.71,1.40],[.80,1.60],[.83,1.86],[.81,2.11],[.73,2.36],[.57,2.58],[.37,2.74],[.18,2.82],[.01,2.845]].map(p=>new T.Vector2(...p))).getPoints(200);
+const radius=y=>{for(let i=1;i<profile.length;i++){const a=profile[i-1],b=profile[i];if(y<=b.y)return T.MathUtils.lerp(a.x,b.x,T.MathUtils.clamp((y-a.y)/(b.y-a.y||1),0,1))}return .01};
+const sm=T.MathUtils.smoothstep;
+const groove=(th,y)=>{ /* 10 dikey oluk; yüz bölgesi düz kalır */
+  const g=Math.pow(1-Math.abs(Math.sin((th*10+Math.PI)/2)),5);
+  const a=Math.atan2(Math.sin(th),Math.cos(th));
+  const face=(1-sm(Math.abs(a),.45,.8))*sm(y,1.3,1.5)*(1-sm(y,2.15,2.45));
+  return g*(1-face);
+};
+const surf=(th,y,lift=0)=>{
+  const a=Math.atan2(Math.sin(th),Math.cos(th));
+  const cheek=.045*Math.exp(-(((Math.abs(a)-.62)/.3)**2)-(((y-1.62)/.17)**2));
+  const frown=.022*(Math.exp(-(((Math.abs(a)-.085)/.05)**2))-.6*Math.exp(-((a/.04)**2)))*Math.exp(-(((y-2.02)/.12)**2));
+  const r=radius(y)*(1-.05*groove(th,y))+cheek-frown+lift;
+  return V(Math.sin(th)*r,y,Math.cos(th)*r);
+};
+{
+  const W=100,H=72,pos=[],col=[],idx=[],base=new T.Color(0x4b7336),dark=new T.Color(0x395e2a),blush=new T.Color(0x80773a);
+  for(let j=0;j<=H;j++){const y=.22+(2.845-.22)*j/H;
+    for(let i=0;i<=W;i++){const th=i/W*Math.PI*2,p=surf(th,y);pos.push(p.x,p.y,p.z);
+      const a=Math.atan2(Math.sin(th),Math.cos(th));
+      const b=Math.exp(-(((Math.abs(a)-.68)/.24)**2)-(((y-1.64)/.15)**2));
+      const c=base.clone().lerp(dark,groove(th,y)*.8).lerp(blush,b*.75);col.push(c.r,c.g,c.b)}}
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const a=j*(W+1)+i,b=a+W+1;idx.push(a,a+1,b,b,a+1,b+1)}
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+  g.setAttribute('color',new T.Float32BufferAttribute(col,3));
+  g.setIndex(idx);g.computeVertexNormals();
+  /* dikiş yerinde normaller birleşsin */
+  const n=g.attributes.normal;
+  for(let j=0;j<=H;j++){const a=j*(W+1),b=a+W,v=V(n.getX(a)+n.getX(b),n.getY(a)+n.getY(b),n.getZ(a)+n.getZ(b)).normalize();n.setXYZ(a,v.x,v.y,v.z);n.setXYZ(b,v.x,v.y,v.z)}
+  add(g,skinV);
+}
+
+/* kalınlığı değişen boru, uçları yuvarlak */
+function tube(points,r0,r1,m,seg=32,sides=18){
+  const c=new T.CatmullRomCurve3(points),f=c.computeFrenetFrames(seg,false),pos=[],idx=[];
+  for(let j=0;j<=seg;j++){const p=c.getPointAt(j/seg),r=T.MathUtils.lerp(r0,r1,j/seg);
+    for(let i=0;i<=sides;i++){const a=i/sides*Math.PI*2,v=p.clone().addScaledVector(f.normals[j],Math.cos(a)*r).addScaledVector(f.binormals[j],Math.sin(a)*r);pos.push(v.x,v.y,v.z)}}
+  for(let j=0;j<seg;j++)for(let i=0;i<sides;i++){const a=j*(sides+1)+i,b=a+sides+1;idx.push(a,a+1,b,b,a+1,b+1)}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+  add(g,m);add(ball(r0,sides,12),m,points[0]);add(ball(r1,sides,12),m,points[points.length-1]);
+  return c;
+}
+
+/* sivilceler: yüzün önü boş */
+for(const [deg,y] of [[-38,2.42],[14,2.50],[47,2.24],[-58,2.20],[72,2.10],[78,1.62],[-80,1.85],[-26,1.02],[20,.90],[-40,.68],[44,.62],[14,.42],[-12,1.12],[66,.98],[-70,.85],
+  [118,2.3],[152,1.85],[180,2.45],[-140,2.0],[-112,1.5],[125,1.0],[165,.75],[-155,.95],[-105,.6],[100,2.62]]){
+  add(ball(.034,12,8),bump,surf(T.MathUtils.degToRad(deg),y,.008));
+}
+
+/* küçük çukurlar */
+for(const [deg,y] of [[-22,2.55],[30,2.62],[5,2.34],[-52,2.02],[58,1.95],[-18,.98],[31,1.08],[-48,.86],[8,.66],[52,.90],[-30,.40],[36,.36],[-64,1.45],[66,1.42]])
+  add(ball(.014,8,6),dimple,surf(T.MathUtils.degToRad(deg),y,-.007));
+
+/* gözler, parıltı, kaşlar, ağız */
+for(const d of [-1,1]){
+  const th=d*.44,eye=surf(th,1.855,-.06),n=V(Math.sin(th),0,Math.cos(th)),side=V(Math.cos(th),0,-Math.sin(th));
+  add(ball(.17,32,24),black,eye,[1,1.04,.72],[0,th,0]);
+  const glint=(r,x,y)=>add(ball(r,10,8),white,eye.clone().addScaledVector(side,x).addScaledVector(n,.122*Math.sqrt(Math.max(0,1-(x/.17)**2-(y/.177)**2))).add(V(0,y,0)),[1,1,.45],[0,th,0]);
+  glint(.026,-.055,.065);glint(.011,.05,-.055);
+  tube([[.11,1.985],[.24,2.03],[.40,2.09],[.56,2.135],[.72,2.15]].map(([t,y])=>surf(d*t,y,.038)),.072,.055,brow,28,16);
+}
+tube([-.23,-.16,-.08,0,.08,.16,.23].map(th=>surf(th,1.625-th*th*1.7,.004)),.018,.018,line,36,8);
+
+/* sap */
+tube([V(0,2.80,0),V(.01,2.98,0),V(.08,3.10,.01),V(.21,3.12,.01)],.11,.068,skin,24,16);
+add(new T.CylinderGeometry(.13,.24,.07,20),skin,V(0,2.835,0));
+
+/* kollar ve eller */
+for(const d of [-1,1]){
+  tube([V(d*.42,1.14,0),V(d*.70,1.04,.02),V(d*.87,.84,.08)],.155,.125,skin);
+  add(ball(.15),skin,V(d*.91,.77,.10),[.95,1.05,.85],[0,0,d*.55]);
+  /* aşağı kıvrılan tombul parmaklar */
+  for(const [x,z,len] of [[-.085,.10,.9],[.01,.14,1],[.10,.11,1],[.16,.03,.85]])
+    tube([V(d*(.91+x*.55),.75,.10+z*.45),V(d*(.93+x),.66,.11+z),V(d*(.935+x*1.08),.75-.19*len,.10+z*.95)],.056,.038,skin,14,12);
+  tube([V(d*.86,.79,.17),V(d*.80,.70,.25),V(d*.79,.63,.25)],.055,.04,skin,10,12);
+  add(ball(.033,10,8),bump,V(d*.72,1.17,.07));add(ball(.026,10,8),bump,V(d*.87,.98,.17));
+}
+
+/* bacaklar ve ayaklar */
+for(const d of [-1,1]){
+  tube([V(d*.27,.48,0),V(d*.31,.14,.03)],.18,.16,skin,10,18);
+  add(ball(.19),skin,V(d*.32,.105,.09),[1,.55,1.2]);
+  for(const x of [-.1,0,.1])add(ball(.062,12,10),skin,V(d*.32+x,.064,.30-Math.abs(x)*.3),[1,.9,1.15]);
+}
+
+/* kuyruk */
+const tail=tube([V(0,.55,-.42),V(.18,.30,-.80),V(.60,.22,-.95),V(.98,.36,-.80)],.23,.14,skin,40,20);
+for(const [t,a] of [[.35,.3],[.55,1.0],[.72,.2],[.88,.9]]){
+  const p=tail.getPointAt(t),r=T.MathUtils.lerp(.23,.14,t);
+  add(ball(.028,10,8),bump,p.add(V(Math.sin(a)*.25,Math.cos(a),Math.sin(a)*.6).normalize().multiplyScalar(r)));
+}
+
+/* sahne */
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+document.body.prepend(renderer.domElement);
+const scene=new T.Scene();scene.background=new T.Color(0xe4e4e2);
+scene.environment=new T.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+scene.add(model,new T.HemisphereLight(0xffffff,0x9a9288,1.3));
+const sun=new T.DirectionalLight(0xfff6ea,1.7);sun.position.set(-3,6,4);sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;sun.shadow.normalBias=.02;
+Object.assign(sun.shadow.camera,{left:-3,right:3,top:4,bottom:-2});scene.add(sun);
+const rim=new T.DirectionalLight(0xdfeaff,.5);rim.position.set(4,3,-4);scene.add(rim);
+const floor=new T.Mesh(new T.PlaneGeometry(30,30),new T.ShadowMaterial({opacity:.16}));
+floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const cam=new T.PerspectiveCamera(30,1,.1,100);
+const ctl=new OrbitControls(cam,renderer.domElement);
+ctl.target.set(0,1.55,0);ctl.enableDamping=true;ctl.enablePan=false;ctl.minDistance=3;ctl.maxDistance=14;
+const view=deg=>{const a=T.MathUtils.degToRad(deg),dist=7.4*Math.max(1,.9/cam.aspect);cam.position.set(Math.sin(a)*dist,1.55+dist*.14,Math.cos(a)*dist);ctl.update()};
+const size=()=>{renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};
+addEventListener('resize',size);size();view(25);
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ctl.autoRotate=false;view(+b.dataset.v)});
+document.getElementById('spin').onclick=()=>ctl.autoRotate=!ctl.autoRotate;
+document.getElementById('glb').onclick=()=>new GLTFExporter().parse(model,buf=>{
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'model/gltf-binary'}));a.download='salatalik.glb';a.click();
+},e=>alert('Dışa aktarılamadı: '+e),{binary:true});
+let tris=0;model.traverse(o=>{if(o.isMesh)tris+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3});
+document.getElementById('info').textContent+=' · '+Math.round(tris/1000)+' bin üçgen';
+renderer.setAnimationLoop(()=>{ctl.update();renderer.render(scene,cam)});
+</script>
+</body>
+</html>

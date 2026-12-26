@@ -1,0 +1,80 @@
+/* PROTOTYPE - NOT FOR PRODUCTION
+   Ezik Kule galerisi. Renkler ve yazı oyunun kendi stilinden (ui.css) gelir. */
+body.galeri:not(.ekran)>:is(#menu,.veil,#warn,#faint,#rage,#chp,#arrow,#joy),body.galeri:not(.ekran) #hud>:not(#toast){display:none!important}
+#gal{--g:#5a2a22;--k:#fdefd6;color:var(--g)}
+#gsahne{position:fixed;inset:0 0 0 400px;z-index:20;touch-action:none;cursor:grab;outline-offset:-4px}
+#gsahne:active{cursor:grabbing}
+#gpanel{position:fixed;inset:0 auto 0 0;width:400px;z-index:21;background:var(--k);border-right:5px solid var(--g);display:flex;flex-direction:column}
+#gpanel header{display:flex;align-items:center;justify-content:space-between;padding:12px 18px 8px}
+#gpanel h1{margin:0;font-size:32px;line-height:1;font-weight:800}
+#gtab{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 12px;border-bottom:3px solid #5a2a2233}
+#gtab button,.gb{min-height:44px;padding:4px 13px;border-radius:14px;background:#fffaf0;color:var(--g);box-shadow:inset 0 0 0 2.5px var(--g);font-weight:800;font-size:16px;line-height:1.15;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;white-space:nowrap}
+#gtab .gi,.gb .gi{width:26px;height:26px;flex:none}
+#gtab button.on,.gb.on{background:var(--g);color:#fff6df}
+@media (hover:hover){#gtab button:not(.on):hover,.gb:not(.on):hover,.gk:not(.on):hover{background:#ffe3ae}}
+.gb:active,.gk:active{transform:translateY(2px)}
+#gic{flex:1;overflow:auto;padding:14px;overscroll-behavior:contain}
+.gl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gk{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 3px 6px;border-radius:14px;background:#fffaf0;color:var(--g);font-weight:800;font-size:13px;line-height:1.1;box-shadow:inset 0 0 0 2.5px #5a2a2255;touch-action:auto}
+.gk.on{background:var(--g);color:#fff6df;box-shadow:none}
+.gk img,.gk .gi,.gh{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;background:#8ec9c4}
+.gk .gi{background:none;padding:6px;height:auto}
+.gh{display:grid;place-items:center;font-style:normal;font-size:30px}
+.gk span{display:grid;place-items:center;min-height:28px;overflow-wrap:anywhere}
+.gs{margin-top:14px}.gs>b{display:block;font-size:15px;margin-bottom:6px}.gs>div{display:flex;flex-wrap:wrap;gap:7px}
+#gbilgi{position:absolute;left:18px;top:16px;max-width:min(440px,calc(100% - 36px));padding:10px 16px 12px;background:#fdefd6ee;border-radius:16px;pointer-events:none}
+#gbilgi h2{margin:0;font-size:24px;line-height:1.1;font-weight:800}#gbilgi p{margin:3px 0 0;font-size:15px;line-height:1.3}
+#gbilgi div{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px}#gbilgi i{font-style:normal;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+#ghata{position:absolute;left:18px;right:18px;top:45%;margin:0;padding:12px 16px;border-radius:14px;background:#a3123a;color:#fff;user-select:text}
+#ghiz{position:absolute;left:18px;right:18px;bottom:max(16px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:7px;justify-content:center;pointer-events:none}
+#ghiz .gb{pointer-events:auto}
+#gdon{display:none;position:fixed;z-index:60;left:0;top:46%;border-radius:0 14px 14px 0}
+body.ekran #gsahne,body.ekran #gpanel{display:none}body.ekran #gdon{display:inline-flex}
+/* oyunun uyarı yazısı ve süre kutuları açık kalan alana */
+body.galeri:not(.ekran) #hud{left:400px;top:150px;z-index:22}
+body.galeri:not(.ekran)>div#tag{left:420px;bottom:78px;z-index:22}
+
+/* yazı ve kart sekmeleri: panel bütün ekranı kaplar */
+body.genis #gsahne{display:none}
+body.genis #gpanel{width:100%;border:0}
+body.genis #gpanel>*{padding-left:max(18px,calc(50vw - 520px));padding-right:max(18px,calc(50vw - 520px))}
+body.genis #gic>h2{margin:30px 0 8px;font-size:26px;line-height:1.1}body.genis #gic>h2:first-child{margin-top:8px}
+#gic h3{margin:20px 0 8px;font-size:18px}#gic>p,#gdosya>p{margin:0 0 12px;max-width:62ch}
+#gal #cards{width:100%;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+#gal #cards button{min-height:200px}
+#gal #cards .sec{transform:scale(.9)}#gal #cards .sec>:not(.ok){opacity:.6}
+#gal #cols{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;color:#fffeea;text-align:center}
+#gal .node small{font-size:14px;line-height:1.25;padding:0 8px}
+.gu{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px 22px}
+.gu li{display:flex;gap:12px;align-items:center}.gu img{width:64px;height:64px;border-radius:12px;flex:none}.gu li>span b{display:block;font-size:17px;line-height:1.2}
+.gu.et{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+#gal div#tag{position:static;max-width:none}
+.ge,.gses{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.gses{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+#gal .ge .box{width:300px;text-align:center}#gal .ge .box p{margin:4px 0 0}#gal .ge .pf{--p:20px;width:130px;height:133px}
+#gal .ge>img{width:130px;border-radius:16px}
+.gd{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px 8px}
+.gd figure{margin:0;text-align:center}.gd img{width:60px;height:60px;object-fit:contain}
+.gd.buyuk{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.gd.buyuk img{width:112px;height:84px}
+.gd figcaption{font-size:13px;line-height:1.2;overflow-wrap:anywhere;user-select:text}
+.gyok{color:#a3123a;font-weight:800}
+
+@media (max-width:899px){
+ #gsahne{inset:0 0 46% 0}
+ #gpanel{inset:54% 0 0 0;width:auto;border-right:0;border-top:5px solid var(--g)}
+ #gpanel header{display:none}
+ #gtab{flex-wrap:nowrap;overflow-x:auto;padding:8px 10px;gap:6px;flex:none;scrollbar-width:none}
+ #gtab button{flex:none;font-size:15px;padding:4px 11px}
+ #gic{padding:10px 10px max(14px,env(safe-area-inset-bottom))}
+ .gl{display:flex;overflow-x:auto;margin:0 -10px;padding:0 10px 4px;scrollbar-width:none}.gk{flex:none;width:76px;font-size:12px}
+ .gs{margin-top:10px}
+ #gbilgi{left:10px;top:max(8px,env(safe-area-inset-top));max-width:calc(100% - 20px);padding:6px 12px 8px}#gbilgi h2{font-size:19px}#gbilgi p{font-size:13px;line-height:1.25}#gbilgi i{font-size:12px}
+ #ghiz{left:8px;right:8px;bottom:8px;gap:5px}#ghiz .gb{font-size:14px;padding:3px 10px}
+ body.genis #gpanel{inset:0;border:0}body.genis #gpanel header{display:flex}
+ body.genis #gpanel>*{padding-left:12px;padding-right:12px}
+ body.galeri:not(.ekran) #hud{left:0;top:118px}
+ body.galeri:not(.ekran)>div#tag{left:10px;bottom:calc(46% + 58px)}
+ #gal #cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #gal #cols{gap:6px}#gal .node small{font-size:12px;padding:0 3px}#gal #cols .nm{font-size:13px}
+}
+body.genis:not(.ekran) #hud,body.genis:not(.ekran)>div#tag{display:none}
