@@ -1,4 +1,4 @@
-# Ezik Kule: oynatma rehberi (ilk bölge, 1-5. seviyeler)
+# Cat TD: oynatma rehberi (ilk bölge, 1-5. seviyeler)
 
 ## Kimlere
 3-5 kişi. Mümkünse en az ikisi bu tür oyunları pek oynamayan biri olsun.

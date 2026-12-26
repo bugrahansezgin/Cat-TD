@@ -3,7 +3,7 @@
      Ezik Kule ayar masası: solda oyun ya da galeri, sağda atmosfer ayarları.
      Efektler ve oyunun geçerli değerleri atmosfer.js içindedir; panel onları açık oyunda geçici olarak değiştirir. -->
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ezik Kule ayar masası</title>
+<title>Cat TD ayar masası</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#5a2a22;--line:#d9b48f;--cream:#fffeea;--soft:#f8ead0;--wood:#dd9a78;--coral:#d63f4b;--teal:#1c7f7c}
@@ -59,7 +59,7 @@ h1{font-size:21px;line-height:1.2;margin:0 0 8px;font-weight:800}
   <span class="ara"></span>
   <button id="tel" aria-pressed="false">Telefon boyu</button><button id="yenile">Yenile</button>
  </div>
- <div id="yer"><iframe id="oyun" title="Ezik Kule" allow="autoplay"></iframe></div>
+ <div id="yer"><iframe id="oyun" title="Cat TD" allow="autoplay"></iframe></div>
  <div id="durum" role="status">Yükleniyor</div>
 </section>
 <aside id="pan" aria-label="Ayarlar">
@@ -121,7 +121,7 @@ const ciz=()=>{$('sek').replaceChildren(...SEK.map(([ad],i)=>{const b=el('button
 $('hazir').replaceChildren(...Object.entries(HAZIR).map(([ad,[a,v]])=>{const b=el('button','b',ad);b.onclick=()=>{const q={};for(const k in a)q[k]=!!a[k];A=kur(q,v);kaydet();ciz()};return b}));
 const kb=$('kars'),bas=v=>{if(kars!=v){kars=v;uygula()}};kb.onpointerdown=e=>{kb.setPointerCapture(e.pointerId);bas(true)};kb.onpointerup=kb.onpointercancel=kb.onblur=()=>bas(false);kb.onkeydown=e=>{if(e.code=='Space'||e.code=='Enter'){e.preventDefault();bas(true)}};kb.onkeyup=()=>bas(false);
 /* kopyalanan metin: yalnız açık grupların değerleri, okunur adlarla */
-const metin=()=>'Ezik Kule ayarları\n'+GR.map(g=>A.ac[g[0]]?`${g[1]}: `+g[4].map(p=>`${p[1]} ${yaz(A.v[p[0]],p[5])}`).join('; '):g[3]?`${g[1]}: kapalı`:'').filter(Boolean).join('\n')+'\n'+JSON.stringify(A);
+const metin=()=>'Cat TD ayarları\n'+GR.map(g=>A.ac[g[0]]?`${g[1]}: `+g[4].map(p=>`${p[1]} ${yaz(A.v[p[0]],p[5])}`).join('; '):g[3]?`${g[1]}: kapalı`:'').filter(Boolean).join('\n')+'\n'+JSON.stringify(A);
 $('kop').onclick=async()=>{const t=metin();let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){ok=false}if(!ok){$('kopya').hidden=false;$('kopya').value=t;$('kopya').select()}$('kop').textContent=ok?'Kopyalandı':'Metni seçip kopyala';setTimeout(()=>$('kop').textContent='Ayarları kopyala',1800)};
 /* paneldeki ilk tıklama da oyunun sesini başlatır */
 addEventListener('pointerup',()=>{if(B&&!B.g.ac)B.w.dispatchEvent(new B.w.Event('pointerup'))});

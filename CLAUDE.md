@@ -1,4 +1,9 @@
-# Claude Code Game Studios -- Game Studio Agent Architecture
+# Cat TD
+
+Savaşçı bir kedinin yuvasını savunduğu tower defense oyunu. Oyunun kodu
+`prototypes/ezik-kule/` altında (klasör ve kayıt anahtarları eski çalışma adını
+taşır), tasarımı `design/game-brief.md` dosyasında. Altyapı: Claude Code Game
+Studios şablonu.
 
 Indie game development managed through 49 coordinated Claude Code subagents.
 Each agent owns a specific domain, enforcing separation of concerns and quality.

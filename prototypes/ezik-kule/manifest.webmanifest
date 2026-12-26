@@ -1,6 +1,6 @@
 {
-  "name": "Ezik Kule",
-  "short_name": "Ezik Kule",
+  "name": "Cat TD",
+  "short_name": "Cat TD",
   "lang": "tr",
   "start_url": "./index.html?gemini",
   "scope": "./",

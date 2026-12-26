@@ -1,4 +1,4 @@
-# Game Brief: Ezik Kule
+# Game Brief: Cat TD
 
 ## In your words
 > oyunun kapsamlı bir planını yapalım mı? Kaç seviye olmalı, her dalga kaç tane olacak belirli bir sayı mı olmalı yoksa farklı sayıda dalga olmalı mı. Boss fight her seviyede olmalı mı, yoksa her seviye sonunda 1 tane çok zorlu olmayan boss fight olmalı ama atıyorum her 5 seviyede bir 1 dalga boss fight mı olmalı. Skiller ne olmalı, seviye içerisindeki upgradeler ne olmalı artırmalıyız (magnet gibi şeyler de gelmeli bence) skill tree seviye içindeki upgradeleri etkilemeli mi? Ben oyun bilmiyorum özellikle bu tür oyunları, bana yol gösterir misin diğer steam oyunlarında nasıl yapılmış bunlar. Benim amacım toplamda 2-2,5 saat sürecek uzunlukta bir oyun ama arada günlük görevlerin olduğu bir yapı da kurmalı mıyız. coin sistemi mi olmalı özellikle mobil için düşünürsek tabi şimdilik steam diyoruz öncelik ama bunu da düşünmek lazım. Ana kedi karakterin üzerindeki kıyafetler değişmeli mi silahı değişmeli mi, sadece pati mi olmalı. Yavru kedilerin etkileri ne olmalı onlar da yükseltilebilmeli mesela. Yavru kediler dışında şeyler de olmalı mı bize fayda sağlayacak
