@@ -88,7 +88,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .goal{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;text-align:left;margin:0 0 8px}
 .goal svg{width:30px;height:30px}
 </style>
-<div class="scr" id="menu"><div id="top"><h1>Ezik Kule</h1><span id="purse"></span><button id="ses" aria-label="Sesi aç veya kapat"></button></div>
+<div class="scr" id="menu"><div id="top"><h1>Ezik Kule</h1><span id="purse"></span><button id="ses" aria-label="Sesi aç veya kapat"></button><button id="ayarb" aria-label="Ayarlar">&#9881;&#65038;</button></div>
  <div id="regs"></div>
  <div id="map"></div>
  <div id="tree" hidden><div id="cols"></div><div class="box" id="det"></div></div>
@@ -115,6 +115,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 </style>
 <div class="scr veil" id="pick" hidden><h2>Bir güç seç</h2><p id="pw"></p><div id="cards"></div><div id="ads"><button class="go" id="two">Reklam izle, 2 kart al</button><button class="go" id="roll">Reklam izle, kartları yenile</button></div><small id="twon">Test sürümü: reklam gösterilmez</small></div>
 <div class="scr veil" id="paused" hidden><h2>Mola</h2><button class="go" id="res">Devam et</button><button id="quit" style="background:none;color:var(--cream)">Turu bitir</button><button id="gfx"></button></div>
+<div class="scr veil" id="ayar" style="z-index:20" hidden><h2>Ayarlar</h2><button class="go" id="deneme"></button><p id="denemen"></p><button id="ayark" style="background:none;color:var(--cream)">Kapat</button></div>
 <div class="scr veil" id="end" hidden><h2 id="et"></h2><p id="ep"></p><div class="box"><div id="eg"></div><div id="stats"></div><button class="go" id="next">Sonraki bölüm</button><button id="retry" style="background:none;padding:0 16px">Tekrar oyna</button></div><button id="again" style="background:none;color:var(--cream)">Haritaya dön</button></div>
 <div id="chp" hidden><i></i></div>
 <div id="coach" hidden><i></i><b></b><p role="status"></p></div>
@@ -143,13 +144,13 @@ div#tag .we b{background:#bfe4f7}
 </style>
 <div id="warn" role="alert" hidden><canvas width="360" height="360"></canvas><strong>BOSS GELİYOR!</strong><span></span></div>
 <div id="faint" hidden><b></b><button class="go" id="rev">Hemen kalk</button><small>Test sürümü: istediğin kadar kullanabilirsin</small></div>
-<link rel="stylesheet" href="ui.css?v=12">
-<script>if(/gemini|galeri/.test(location.search)&&!/[?&]eski/.test(location.search))document.write('<link rel="stylesheet" href="ui-gemini.css?v=11">')</script>
+<link rel="stylesheet" href="ui.css?v=13">
+<script>if(/gemini|galeri/.test(location.search)&&!/[?&]eski/.test(location.search))document.write('<link rel="stylesheet" href="ui-gemini.css?v=13">')</script>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script src="yaratiklar.js?v=8"></script>
 <script src="sesler.js?v=9"></script>
-<script src="hikaye.js?v=5"></script>
+<script src="hikaye.js?v=7"></script>
 <script src="bolgeler.js?v=16"></script>
 <script>
 {
@@ -170,7 +171,7 @@ const $=i=>document.getElementById(i),T=window.THREE,calm=matchMedia('(prefers-r
  put=(e,t)=>{if(e.__t!==t){e.__t=t;e.textContent=t}};
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-const G={st:'menu',t:0},EK=window.EK,GAL=/[?&]galeri/.test(location.search),ACIK=GAL||/[?&]acik/.test(location.search); /* ?galeri: oyundaki her şeyin vitrini (galeri.js), kendi kaydını kullanır */ /* ?acik: bütün bölümler açık, ayrı kayıt (deneme için) */
+const G={st:'menu',t:0},EK=window.EK,GAL=/[?&]galeri/.test(location.search),DENEME=(()=>{try{return localStorage.getItem('ezik-kule-deneme')=='1'}catch(e){return false}})(),ACIK=GAL||DENEME||/[?&]acik/.test(location.search); /* ?galeri: oyundaki her şeyin vitrini (galeri.js), kendi kaydını kullanır */ /* ?acik: bütün bölümler açık, ayrı kayıt (deneme için) */
 const ramp=L=>L<=5?L:5+(L-5)*CFG.late;
 /* ---------- DENGE AYARLARI: oyunun zorluğu buradan değişir ---------- */
 const CFG={nest:100,catHp:60,faint:10,
@@ -694,7 +695,7 @@ const tutStep=()=>{const t=save.tut;if(ACIK)return null;
   return tab!='kit'?{k:'kit',q:'#tabk',m:'Yavrularını da güçlendirebilirsin!'}:{k:'kit',q:'#kits button[data-i="'+i+'"]',m:KIT[i].n+' için balık ver, seviyesi yükselsin.'}}
  return null};
 let coachEl=null,coachQ='';
-const coach=()=>{requestAnimationFrame(coach);const s=!(save.tut.sk&&save.tut.kit)&&G.st=='menu'&&$('meet').hidden&&tutStep(),el=s?document.querySelector(s.q):null,box=$('coach');coachEl=el;box.hidden=!el;if(!el){coachQ='';return}
+const coach=()=>{requestAnimationFrame(coach);const s=!(save.tut.sk&&save.tut.kit)&&G.st=='menu'&&$('meet').hidden&&!$('basla')&&!$('hk')&&tutStep(),el=s?document.querySelector(s.q):null,box=$('coach');coachEl=el;box.hidden=!el;if(!el){coachQ='';return}
  if(coachQ!=s.q){coachQ=s.q;box.lastElementChild.textContent=s.m;if(!el.closest('#nav,#det'))el.scrollIntoView({block:'center'})}
  const r=el.getBoundingClientRect(),[ring,arr,p]=box.children,up=r.top>210;
  ring.style.cssText=`left:${r.left-7}px;top:${r.top-7}px;width:${r.width+14}px;height:${r.height+14}px`;
@@ -914,10 +915,10 @@ addEventListener('keydown',e=>{keys[e.code]=true;if(e.code=='Space'&&G.st=='play
 addEventListener('keyup',e=>keys[e.code]=false);addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.st=='play')show('pause')});
 const oyna=()=>{if(!save.seen[KO[0]])return meet(KO[0],()=>start(pickLv));sfx.mew();start(pickLv)};
-/* açılış hikayesi yalnız bir kez gösterilir; ?hikaye ile yeniden izlenir */
-let hikayeIzle=/[?&]hikaye/.test(location.search);
-$('play').onclick=()=>{if(GAL||!window.EK_HIKAYE||save.story&&!hikayeIzle)return oyna();
- EK_HIKAYE({miyav:r=>play('miyav',.35,r),mirilti:()=>sfx.purr(),cilgin:()=>sfx.rage(),muzik,sx:SX},()=>{hikayeIzle=false;save.story=1;store();oyna()})};
+$('play').onclick=oyna;
+/* açılış hikayesi: oyun ilk açıldığında "Başla" ekranından sonra, haritadan önce; ?hikaye ile yeniden izlenir.
+   "Başla" gerekli: tarayıcı dokunmadan ses çalmaz */
+if(!GAL&&window.EK_HIKAYE&&(!save.story||/[?&]hikaye/.test(location.search)))EK_BASLA(()=>EK_HIKAYE({miyav:r=>play('miyav',.35,r),mirilti:()=>sfx.purr(),cilgin:()=>sfx.rage(),muzik,sx:SX},()=>{save.story=1;store()}));
 /* her menü düğmesinde yumuşak bir tık */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled&&b.id!='rage')sfx.tik()},true);
 $('rage').addEventListener('pointerdown',e=>{e.preventDefault();rage()});$('rev').onclick=()=>{if(G.down>0&&G.ad>0){G.ad--;wake()}};$('lx').onclick=()=>$('lvl').hidden=true;const goReg=r=>{if(!open(r*10+1))return;reg=r;menu()};$('regs').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)goReg(+b.dataset.r)};$('map').onclick=e=>{const b=e.target.closest('button'),d=e.target.closest('.door');if(b&&!b.disabled)ask(+b.dataset.l);else if(d)goReg(+d.dataset.r);else{const t=e.target.closest('.tap');if(t)mapTap(+t.dataset.o,t)}};$('tabm').onclick=()=>{tab='map';menu()};$('tabt').onclick=()=>{tab='tree';menu()};$('tabk').onclick=()=>{tab='kit';menu()};$('kits').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.i,l=klv(i),c=CFG.kitCost[l-1];if(l<3&&save.fish>=c){save.fish-=c;(save.kl=save.kl||{})[i]=l+1;store();sfx.guc();paint()}};
@@ -928,6 +929,10 @@ const mu=()=>{$('mute').style.textDecoration=save.mute?'line-through':'';$('ses'
 let guzel=GUZEL;const prTam=ren.getPixelRatio();
 const gfxSet=v=>{guzel=v;if(FX){FX.on=v;FX.dof=true}ren.setPixelRatio(v?prTam:Math.min(prTam,1.25));const n=(LITE?1024:2048)/(v?1:2);if(sun.shadow.mapSize.x!=n){sun.shadow.mapSize.setScalar(n);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}ren.shadowMap.needsUpdate=true}gN=gWas=0;gOff=false;size();$('gfx').textContent='Grafik: '+(v?'Güzel':'Hızlı')};
 $('gfx').onclick=()=>{gfxSet(!guzel);try{localStorage.setItem('ezik-kule-gfx',guzel?'1':'0')}catch(e){}};
+/* deneme modu: ayrı kayıtla her şey açık; asıl kayda dokunulmaz */
+$('deneme').textContent=DENEME?'Deneme modunu kapat':'Deneme modunu aç';$('denemen').textContent=DENEME?'Kapatınca asıl kaydına dönersin.':'Tüm bölümler açılır ve 12000 balık gelir. Asıl kaydın değişmez.';
+$('ayarb').onclick=()=>{$('ayar').hidden=false};$('ayark').onclick=()=>{$('ayar').hidden=true};
+$('deneme').onclick=()=>{try{if(DENEME)localStorage.removeItem('ezik-kule-deneme');else{localStorage.removeItem('ezik-kule-acik');localStorage.setItem('ezik-kule-deneme','1')}}catch(e){}location.reload()};
 $('mute').onclick=$('ses').onclick=()=>{save.mute=!save.mute;store();mu()};mu();
 if(GEM){for(const [q,n] of [['tabm','map'],['tabt','tree'],['tabk','kit']])$(q).firstElementChild.outerHTML=gi(n);$('two').insertAdjacentHTML('afterbegin',gi('ad'));$('roll').insertAdjacentHTML('afterbegin',gi('ad'));$('rev').insertAdjacentHTML('afterbegin',gi('ad'))}
 $('two').onclick=()=>{if(G.st!='pick'||!(G.ads>0)||G.picks>1)return;G.ads--;G.picks=2;$('pick').firstChild.textContent='İki güç seç';$('two').hidden=true;$('twon').hidden=$('roll').hidden;sfx.guc()};

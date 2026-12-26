@@ -20,6 +20,10 @@ const yol=i=>'ui/hikaye/'+(i+1)+'.jpg';
 const stil=document.createElement('style');stil.textContent=`
 #hk{position:fixed;inset:0;z-index:40;background:#000;overflow:hidden;touch-action:manipulation;cursor:pointer;-webkit-user-select:none;user-select:none}
 #hk[hidden]{display:none}
+#basla{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#123c3d}
+#basla img{width:min(230px,56vw);border-radius:48px;box-shadow:0 10px 30px #0006}
+#basla h2{margin:0;color:#fdefd6;font-size:44px;line-height:1}
+#basla button{font-family:inherit;font-size:24px;font-weight:800;padding:16px 56px;border-radius:18px;border:3px solid #5a2a22;background:#ffc24d;color:#5a2a22;box-shadow:0 6px 0 #5a2a22;cursor:pointer}
 #hk .resim{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .6s}
 #hk .resim.on{opacity:1;animation:hkYakin 9s ease-out forwards}
 #hk .resim.on.goz{animation:hkGoz 9s ease-out forwards;transition-duration:1.4s}
@@ -35,6 +39,13 @@ const stil=document.createElement('style');stil.textContent=`
 @keyframes hkSars{0%,100%{transform:translate(0,0)}25%{transform:translate(-9px,5px)}75%{transform:translate(9px,-5px)}}
 @media (prefers-reduced-motion:reduce){#hk .resim.on{animation:none}}`;
 document.head.append(stil);
+
+/* açılış ekranı: ilk dokunuş sesi açar, sonra hikaye başlar */
+window.EK_BASLA=basla=>{
+ const el=document.createElement('div');el.id='basla';
+ el.innerHTML='<img src="ikon/ikon-512.png" alt=""><h2>Ezik Kule</h2><button>Başla</button>';
+ el.querySelector('button').onclick=()=>{el.remove();basla()};
+ document.body.append(el)};
 
 let acik=false;
 window.EK_HIKAYE=(ses,bitince)=>{

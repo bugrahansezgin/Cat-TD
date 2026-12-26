@@ -158,3 +158,5 @@ div#tag b{border:0;background:none;border-image:url(ui/gemini/plate.png) 20 fill
 div#tag .we b{background:none}
 @media (max-width:379px){#regs button{padding:0 9px 3px;min-width:0;font-size:15px}}
 @media (max-width:379px){#top h1{font-size:19px}#top{padding-left:16px;padding-right:14px}}
+#ayarb{width:48px;height:48px;background-image:url(ui/gemini/node.png)}
+@media (max-width:429px){#top h1{white-space:normal;font-size:19px;line-height:1}#top{gap:6px}#purse{gap:4px}}
