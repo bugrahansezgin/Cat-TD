@@ -3,16 +3,16 @@
    Kareler ui/hikaye/ klasöründe (Gemini ile çizildi), sesler oyunun kendi seslerinden gelir.
    EK_HIKAYE(ses, bitince): ses = {miyav(hız), mirilti(), cilgin(), muzik(oran), sx} */
 (()=>{
-/* ses(api, sonra): sonra(ms, iş) kare değişince iptal edilen bir zamanlayıcıdır */
+/* ses(api, sonra, tut): sonra(ms, iş) kare değişince iptal edilen bir zamanlayıcıdır; tut(dur) sürekli sesi kare değişince susturur */
 const KARE=[
  {yazi:'Sıcacık bir gündü. Duman ve altı yavrusu mışıl mışıl uyuyordu…',
   ses(a,sonra){a.muzik(.6);a.mirilti();sonra(2100,()=>a.mirilti())}},
  {yazi:'Derken etraf karardı. Duman tek gözünü araladı.',
   ses(a,sonra){a.muzik(.15);sonra(200,()=>a.sx&&a.sx.gece())}},
  {yazi:'Karanlıkta iki kırmızı göz belirdi…',sinif:'goz',
-  ses(a,sonra){a.muzik(0);sonra(500,()=>a.sx&&a.sx.kukre('boss'))}},
+  ses(a,sonra,tut){a.muzik(0);sonra(500,()=>a.sx&&a.sx.supurge(3));sonra(2000,()=>a.sx&&tut(a.sx.em()))}},
  {yazi:'ÇAT! GÜM! Yavrular dört bir yana kaçıştı!',sinif:'sars',
-  ses(a,sonra){a.muzik(0);for(const t of [0,380,820])sonra(t,()=>a.sx&&a.sx.kir());[[160,1.35],[520,1.55],[900,1.25],[1300,1.45]].forEach(([t,h])=>sonra(t,()=>a.miyav(h)))}},
+  ses(a,sonra,tut){a.muzik(0);a.sx&&tut(a.sx.huzun());for(const t of [0,380,820])sonra(t,()=>a.sx&&a.sx.kir());[[160,1.35],[520,1.55],[900,1.25],[1300,1.45]].forEach(([t,h])=>sonra(t,()=>a.miyav(h)))}},
  {yazi:'“Yavrularıma kimse dokunamaz!”',dugme:'Savaş!',
   ses(a,sonra){a.muzik(1);a.cilgin();sonra(150,()=>a.sx&&a.sx.GIRIS.davul())}}];
 const yol=i=>'ui/hikaye/'+(i+1)+'.jpg';
@@ -43,14 +43,15 @@ window.EK_HIKAYE=(ses,bitince)=>{
  el.innerHTML=KARE.map((k,i)=>`<img class="resim ${k.sinif||''}" src="${yol(i)}" alt="">`).join('')+'<p aria-live="polite"></p><div class="alt">Devam etmek için dokun</div><button class="atla">Atla</button><button class="git" hidden></button>';
  document.body.append(el);
  const resim=el.querySelectorAll('.resim'),yazi=el.querySelector('p'),alt=el.querySelector('.alt'),git=el.querySelector('.git');
- let n=-1,zaman=[],son=0;
- const durdur=()=>{zaman.forEach(clearTimeout);zaman=[]};
+ let n=-1,zaman=[],surekli=[],son=0;
+ const durdur=()=>{zaman.forEach(clearTimeout);zaman=[];surekli.forEach(d=>d&&d());surekli=[]};
+ const tut=d=>surekli.push(d);
  const sonra=(ms,is)=>zaman.push(setTimeout(is,ms));
  const kapat=()=>{durdur();removeEventListener('keydown',tus,true);el.remove();acik=false;ses.muzik(1);bitince()};
  const goster=()=>{durdur();son=performance.now();const k=KARE[++n];
   resim.forEach((r,i)=>r.classList.toggle('on',i==n));yazi.textContent=k.yazi;
   git.hidden=!k.dugme;git.textContent=k.dugme||'';alt.hidden=!!k.dugme;if(k.dugme)git.focus();
-  k.ses(ses,sonra)};
+  k.ses(ses,sonra,tut)};
  /* yanlışlıkla çift dokunuş kare atlatmasın */
  const ileri=()=>{if(performance.now()-son<600)return;n<KARE.length-1?goster():kapat()};
  const tus=e=>{e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;e.code=='Escape'?kapat():/^(Space|Enter|ArrowRight)$/.test(e.code)&&ileri()};

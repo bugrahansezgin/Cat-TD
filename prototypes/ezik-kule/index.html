@@ -148,8 +148,8 @@ div#tag .we b{background:#bfe4f7}
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script src="yaratiklar.js?v=8"></script>
-<script src="sesler.js?v=4"></script>
-<script src="hikaye.js?v=1"></script>
+<script src="sesler.js?v=9"></script>
+<script src="hikaye.js?v=5"></script>
 <script src="bolgeler.js?v=16"></script>
 <script>
 {
@@ -917,7 +917,7 @@ const oyna=()=>{if(!save.seen[KO[0]])return meet(KO[0],()=>start(pickLv));sfx.me
 /* açılış hikayesi yalnız bir kez gösterilir; ?hikaye ile yeniden izlenir */
 let hikayeIzle=/[?&]hikaye/.test(location.search);
 $('play').onclick=()=>{if(GAL||!window.EK_HIKAYE||save.story&&!hikayeIzle)return oyna();
- EK_HIKAYE({miyav:r=>play('miyav',1.2,r),mirilti:()=>sfx.purr(),cilgin:()=>sfx.rage(),muzik,sx:SX},()=>{hikayeIzle=false;save.story=1;store();oyna()})};
+ EK_HIKAYE({miyav:r=>play('miyav',.35,r),mirilti:()=>sfx.purr(),cilgin:()=>sfx.rage(),muzik,sx:SX},()=>{hikayeIzle=false;save.story=1;store();oyna()})};
 /* her menü düğmesinde yumuşak bir tık */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled&&b.id!='rage')sfx.tik()},true);
 $('rage').addEventListener('pointerdown',e=>{e.preventDefault();rage()});$('rev').onclick=()=>{if(G.down>0&&G.ad>0){G.ad--;wake()}};$('lx').onclick=()=>$('lvl').hidden=true;const goReg=r=>{if(!open(r*10+1))return;reg=r;menu()};$('regs').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)goReg(+b.dataset.r)};$('map').onclick=e=>{const b=e.target.closest('button'),d=e.target.closest('.door');if(b&&!b.disabled)ask(+b.dataset.l);else if(d)goReg(+d.dataset.r);else{const t=e.target.closest('.tap');if(t)mapTap(+t.dataset.o,t)}};$('tabm').onclick=()=>{tab='map';menu()};$('tabt').onclick=()=>{tab='tree';menu()};$('tabk').onclick=()=>{tab='kit';menu()};$('kits').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.i,l=klv(i),c=CFG.kitCost[l-1];if(l<3&&save.fish>=c){save.fish-=c;(save.kl=save.kl||{})[i]=l+1;store();sfx.guc();paint()}};
