@@ -94,7 +94,9 @@
 #hud .hp #xpim{width:32px;margin:-4px -9px -4px 6px}
 @media (min-width:700px){#hud .hp #xp{flex-basis:130px}}
 /* güç seçimi: ikinci kart */
-#two{font-size:18px;margin-top:4px}#two[hidden],#twon[hidden]{display:none}
+#ads{display:flex;gap:10px;width:min(440px,100%);justify-content:center;margin-top:4px}
+#ads .go{flex:1;min-width:0;max-width:230px;font-size:15px;line-height:1.2;padding-left:10px;padding-right:10px;display:flex;align-items:center;justify-content:center}
+#two[hidden],#roll[hidden],#twon[hidden]{display:none}
 #twon{color:var(--cream);font-size:13px;margin-top:-6px}
 /* efsanevi kart: mor yüzey, altın köşeler, yumuşak ışık. çerçeve kullanıcının 10. sayfasından */
 #cards button.leg{--img:url(ui/gemini/card_legend.png);--cut:50;--w:18px;--fill:#8a5cb8;padding:16px 14px 24px;color:#fff6df;text-shadow:0 1px 2px #2a1040;animation:efs 1.8s ease-in-out infinite}

@@ -2,7 +2,7 @@
    Ezik Kule'nin üretilmiş sesleri: rüzgâr, hafif yağmur, çim biçici motoru, yağ ve çamur adımları, su fışkırması, boss girişleri.
    Kayıt dosyası yoktur, hepsi tarayıcının ses motorunda hesaplanır. DUZEY sesin yüksekliğidir, buradan kısılıp açılır. */
 window.EK_SES=C=>{
-const DUZEY={ruzgar:.10,yagmur:.03,motor:.062,yag:.13,camur:.12,sprey:.07,boss:.22,igne:.05},PI2=Math.PI*2;
+const DUZEY={ruzgar:.10,yagmur:.03,motor:.062,yag:.13,camur:.12,sprey:.07,pis:.1,boss:.22,igne:.05,hikaye:.3},PI2=Math.PI*2;
 let nb=null;const ac=()=>C.ac(),out=()=>C.out(),sus=()=>C.mute()||!ac();
 /* 4 saniyelik beyaz gürültü, her ses bunu süzer */
 const gur=()=>{const a=ac();if(nb&&nb.sampleRate==a.sampleRate)return nb;nb=a.createBuffer(1,a.sampleRate*4,a.sampleRate);const q=nb.getChannelData(0);for(let i=0;i<q.length;i++)q[i]=Math.random()*2-1;return nb};
@@ -38,6 +38,16 @@ const camur=(r=cesit())=>{if(sus()||sik('camur',.16))return;const t=ac().current
 const yag=(r=cesit())=>{if(sus()||sik('yag',.2))return;const t=ac().currentTime,o=osc('sine',300*r),n=kaynak(false,r),f=suz('bandpass',1500*r,6);kay(o.frequency,260*r,720*r,.13/r);kay(f.frequency,900*r,2600*r,.15/r);bagla(o,zarf(DUZEY.yag*.55,.15/r,.02));bagla(n,f,zarf(DUZEY.yag*1.5,.18/r,.02));o.start(t);o.stop(t+.3);n.start(t,Math.random()*3,.3)};
 /* su: kaydın üstüne eklenen damla; perde her seferinde değişir */
 const damla=(r=cesit())=>{if(sus())return;const t=ac().currentTime;for(let i=0;i<3;i++){const o=osc('sine',500),a=i*.055;kay(o.frequency,(520+i*170)*r,(1150+i*210)*r,.05,a);bagla(o,zarf(DUZEY.sprey*.45,.07,.006,a));o.start(t+a);o.stop(t+a+.1)}};
+/* deodorant: ince, uzun bir pısss */
+const pis=(r=cesit())=>{if(sus()||sik('pis',.12))return;const t=ac().currentTime,n=kaynak(false,r),h=suz('highpass',3200*r,.6),f=suz('peaking',6200*r,1.2);f.gain.value=8;kay(h.frequency,4600*r,2600*r,.8);bagla(n,h,f,zarf(DUZEY.pis,.9,.03));n.start(t,Math.random()*2.5,1)};
+
+/* ---------- hikaye ---------- */
+/* gece çökerken: alçalan, uzun bir uğultu */
+const gece=()=>{if(sus())return;const t=ac().currentTime;for(const [f,v] of [[110,.5],[164.8,.25]]){const o=osc('sine',f),g=zarf(v*DUZEY.hikaye,3.2,.9);kay(o.frequency,f,f*.6,3);bagla(o,g);o.start(t);o.stop(t+3.3)}};
+/* bir şeyler devrilip kırılıyor: tok bir gümleme, gürültü patlaması, birkaç şıngırtı */
+const kir=()=>{if(sus())return;const t=ac().currentTime,v=DUZEY.hikaye,o=osc('sine',130);kay(o.frequency,150,42,.28);bagla(o,zarf(v,.4,.004));o.start(t);o.stop(t+.45);
+ const n=kaynak(false),f=suz('lowpass',3200,.7);kay(f.frequency,4200,300,.35);bagla(n,f,zarf(v*.9,.4,.004));n.start(t,Math.random()*3,.45);
+ for(let i=0;i<4;i++){const a=.05+i*.06+Math.random()*.03,s=osc('triangle',1500+Math.random()*2200);bagla(s,zarf(v*.16,.12,.003,a));s.start(t+a);s.stop(t+a+.15)}};
 
 /* ---------- boss girişleri ---------- */
 const nota=(f,t0,d,v,tip='sawtooth',lp=900)=>{const t=ac().currentTime+t0;for(const k of [.995,1.005]){const o=osc(tip,f*k),l=suz('lowpass',lp,1);kay(l.frequency,lp*1.8,lp*.6,d,t0);bagla(o,l,zarf(v*DUZEY.boss,d,.04,t0));o.start(t);o.stop(t+d+.05)}};
@@ -54,4 +64,4 @@ const kukre=k=>{const t=ac().currentTime,v=DUZEY.boss;
  else if(k=='tost'){for(const [f,a] of [[1320,0],[1760,.16]]){const o=osc('triangle',f);bagla(o,zarf(v*.4,.7,.004,a));o.start(t+a);o.stop(t+a+.75)}}
  else if(k=='fisk'){for(let i=0;i<9;i++){const a=i*.09,o=osc('sine',300);kay(o.frequency,240+(i*97)%260,700+(i*131)%400,.09,a);bagla(o,zarf(v*.35,.11,.01,a));o.start(t+a);o.stop(t+a+.15)}}
  else{const o=osc('sawtooth',70),l=suz('lowpass',420,3);kay(o.frequency,95,48,.9);bagla(o,l,zarf(v*.8,1,.08));o.start(t);o.stop(t+1.1)}};
-return{ortam,camur,yag,damla,cesit,kukre,GIRIS,DUZEY,L}};
+return{gece,kir,ortam,camur,yag,damla,pis,cesit,kukre,GIRIS,DUZEY,L}};

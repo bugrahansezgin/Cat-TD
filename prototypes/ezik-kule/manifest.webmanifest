@@ -1,0 +1,14 @@
+{
+  "name": "Ezik Kule",
+  "short_name": "Ezik Kule",
+  "lang": "tr",
+  "start_url": "./index.html?gemini",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e2a562",
+  "theme_color": "#e2a562",
+  "icons": [
+    { "src": "ikon/ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikon/ikon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

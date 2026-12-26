@@ -1,6 +1,6 @@
 /* PROTOTYPE - NOT FOR PRODUCTION
    Ezik Kule galerisi. Renkler ve yazı oyunun kendi stilinden (ui.css) gelir. */
-body.galeri:not(.ekran)>:is(#menu,.veil,#warn,#faint,#rage,#chp,#arrow,#joy),body.galeri:not(.ekran) #hud>:not(#toast){display:none!important}
+body.galeri:not(.ekran)>:is(#menu,.veil,#warn,#faint,#rage,#chp,#arrow,#joy),body.galeri:not(.ekran) #hud>:not(#toast):not(#tag){display:none!important}
 #gal{--g:#5a2a22;--k:#fdefd6;color:var(--g)}
 #gsahne{position:fixed;inset:0 0 0 400px;z-index:20;touch-action:none;cursor:grab;outline-offset:-4px}
 #gsahne:active{cursor:grabbing}
@@ -32,7 +32,7 @@ body.galeri:not(.ekran)>:is(#menu,.veil,#warn,#faint,#rage,#chp,#arrow,#joy),bod
 body.ekran #gsahne,body.ekran #gpanel{display:none}body.ekran #gdon{display:inline-flex}
 /* oyunun uyarı yazısı ve süre kutuları açık kalan alana */
 body.galeri:not(.ekran) #hud{left:400px;top:150px;z-index:22}
-body.galeri:not(.ekran)>div#tag{left:420px;bottom:78px;z-index:22}
+body.galeri:not(.ekran) div#tag{position:fixed;left:420px;bottom:78px;z-index:22}
 
 /* yazı ve kart sekmeleri: panel bütün ekranı kaplar */
 body.genis #gsahne{display:none}
@@ -73,8 +73,8 @@ body.genis #gic>h2{margin:30px 0 8px;font-size:26px;line-height:1.1}body.genis #
  body.genis #gpanel{inset:0;border:0}body.genis #gpanel header{display:flex}
  body.genis #gpanel>*{padding-left:12px;padding-right:12px}
  body.galeri:not(.ekran) #hud{left:0;top:118px}
- body.galeri:not(.ekran)>div#tag{left:10px;bottom:calc(46% + 58px)}
+ body.galeri:not(.ekran) div#tag{left:10px;bottom:calc(46% + 58px)}
  #gal #cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  #gal #cols{gap:6px}#gal .node small{font-size:12px;padding:0 3px}#gal #cols .nm{font-size:13px}
 }
-body.genis:not(.ekran) #hud,body.genis:not(.ekran)>div#tag{display:none}
+body.genis:not(.ekran) #hud,body.genis:not(.ekran) div#tag{display:none}

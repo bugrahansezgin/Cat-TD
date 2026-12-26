@@ -4,21 +4,21 @@
    listeler oyunun verisinden çıkar. Oyuna yeni yaratık, kart ya da ses eklenince burada kendiliğinden görünür. */
 {
 const g=window.__game,{G,X,FOE,S,cat,CFG,LV,POW,SK,KIT,KITX,KIT3,KO,gi,GEM,sfx,TAG}=g,E=window.EK,T=window.THREE,PI=Math.PI,hyp=Math.hypot;
-const css=document.createElement('link');css.rel='stylesheet';css.href='galeri.css?v=3';document.head.append(css);
+const css=document.createElement('link');css.rel='stylesheet';css.href='galeri.css?v=4';document.head.append(css);
 window.__stop=true; /* oyunun kendi döngüsü durur, sahneyi galeri yürütür */
 
 /* ---------- metin: yalnız oyunun verisinde adı olmayanlar ---------- */
 const AD={cuc:'Salatalık',org:'Portakal',spray:'Su fısfısı',clip:'Tırnak makası',ceri:'Çeri domates'};
 const NASIL={cuc:'Yuvaya yürür, çarpınca biter.',org:'Yuvarlanarak hızla yuvaya gelir.',spray:'Uzakta durur, sana ve yuvaya su sıkar. Islanınca yavaşlarsın.',clip:'Yakındaysan seni kovalar, yoksa yuvayı ısırır.',ceri:'Domates ezilince içinden iki tane çıkar.',
  bcuc:'Ağır ağır gelir, yuvaya tos vurup geri seker.',bag:'Yürürken kapısından yeni düşmanlar bırakır.',boss:'Titrer, sonra hızla dalar. 2. aşamada yardımcı çağırır, 3. aşamada yere vurup şok dalgası yayar.'};
-const SESAD={hit:'Yumak çarpması',paw:'Pati vuruşu',pop:'Düşman patlaması',fish:'Balık toplama',mew:'Miyav',hurt:'Kedi hasar alır',nest:'Yuva hasar alır',purr:'Mırıltı',win:'Kazandın',lose:'Kaybettin',wet:'Su fışkırması (perdesi değişir)',oil:'Yağa basma',mud:'Çamura basma',boom:'Ağır darbe',tik:'Düğme tıkı',guc:'Güç alma',rage:'Çılgın an',faint:'Bayılma',scratch:'Tırmalama',boss:'Boss geliyor (üç giriş sırayla)',boss2:'Boss girişi: boru',boss3:'Boss girişi: davul'};
+const SESAD={hit:'Yumak çarpması',paw:'Pati vuruşu',pop:'Düşman patlaması',fish:'Balık toplama',mew:'Miyav',hurt:'Kedi hasar alır',nest:'Yuva hasar alır',purr:'Mırıltı',win:'Kazandın',lose:'Kaybettin',wet:'Su fışkırması (perdesi değişir)',pis:'Deodorant pısslaması',oil:'Yağa basma',mud:'Çamura basma',boom:'Ağır darbe',tik:'Düğme tıkı',guc:'Güç alma',rage:'Çılgın an',faint:'Bayılma',scratch:'Tırmalama',boss:'Boss geliyor (üç giriş sırayla)',boss2:'Boss girişi: boru',boss3:'Boss girişi: davul'};
 const HAVA={gece:'Gece',yag:'Yağ',ocak:'Kızgın ocak',camur:'Çamur',ruzgar:'Rüzgâr',yagmur:'Yağmur'},HI={gece:'moon',yag:'oil',ocak:'burner',camur:'mud',ruzgar:'wind',yagmur:'rain'};
 const yeni={};for(const [L,a] of Object.entries(E.NEW))for(const [k,n,t] of a)yeni[k]={n,t,L:+L};
 const ad=(k,t=0)=>yeni[k]?.n||AD[k]||(E.BN[k]&&X.bname(k,t*5+1))||k,nasil=k=>yeni[k]?.t||NASIL[k]||'';
 const bosslar=Object.keys(FOE).filter(k=>FOE[k].B),kucukler=Object.keys(FOE).filter(k=>!FOE[k].B);
 /* hangi bölümlerde çıkar */
 const nerede=k=>{if(FOE[k].B){const a=LV.map((l,i)=>l.b.includes(k)?i+1:0).filter(Boolean);return a.length?a.join(', ')+'. bölüm':''}if(k=='ceri')return 'Domatesin içinden';
- const t=E.MIX.map((m,i)=>(i?m[k]:['cuc','org','spray','clip'].includes(k))?i:-1).filter(i=>i>=0),o=[];for(const i of t){const p=o[o.length-1];if(p&&p[1]==i*5)p[1]=i*5+5;else o.push([i*5+1,i*5+5])}return o.map(q=>q.join('-')).join(', ')+'. bölümler'};
+ const t=E.MIX.map((m,i)=>(i?m[k]:['cuc','org','spray','clip'].includes(k))?i:-1).filter(i=>i>=0),o=[];for(const i of t){const p=o[o.length-1];if(p&&p[1]==i*5)p[1]=i*5+5;else o.push([Math.max(i*5+1,yeni[k]?.L||0),i*5+5])}return o.map(q=>q.join('-')).join(', ')+'. bölümler'};
 /* kılık: kuşak değişince modeli değişen yaratıklar. taç: ağır birlik dalgasındaki güçlü hâl */
 /* kasa ile dev salatalığın aşaması yok, her zaman aynı saldırırlar */
 const asamali=k=>FOE[k].B&&k!='bag'&&k!='bcuc';
@@ -133,7 +133,7 @@ const hata=q=>{const h=kok.querySelector('#ghata');h.hidden=false;h.textContent=
 const ac=()=>{({yaratik:yaratikKur,boss:yaratikKur,kedi:kediKur,guc:gucKur,harita:haritaKur}[st.tab]||(()=>{}))();if(st.tab=='kedi'&&st.sel.kedi=='h'){bekle=0;kediYap(st.act)}};
 
 /* ---------- düğmeler ---------- */
-const ACT={foe:k=>[['yuru','Yürü'],['dur','Dur'],['saldir','Saldır'],['vur','Hasar al'],['ol','Öldür'],...(k=='salyangoz'?[['kabuk','Kabuğuna gir']]:[]),...(k=='kostebek'?[['yeralti','Toprak altı']]:[]),...(k=='spray'?[['sik','Su sık']]:[])],
+const ACT={foe:k=>[['yuru','Yürü'],['dur','Dur'],['saldir','Saldır'],['vur','Hasar al'],['ol','Öldür'],...(k=='salyangoz'?[['kabuk','Kabuğuna gir']]:[]),...(k=='kostebek'?[['yeralti','Toprak altı']]:[]),...(k=='spray'?[['sik','Su sık']]:[]),...(k=='deodorant'?[['sik','Pıssla']]:[])],
  h:[['dur','Dur'],['kos','Koş'],['pati','Pati'],['cift','Çift pati'],['donus','Dönerek vur'],['keskin','Keskin pençe'],['cilgin','Çılgın an'],['kalkan','Kalkan'],['islak','Islan'],['hasar','Hasar al'],['bayil','Bayıl'],['kalk','Canlan']],
  k:[['yuru','Yürü'],['dur','Dur'],['kule','Kulede at'],['kutu','Kutuda bekle'],['uyu','Uyu'],['mir','Mırla']]};
 const yap=a=>{const F=st.tab=='yaratik'||st.tab=='boss';
