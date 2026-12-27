@@ -1,7 +1,30 @@
 <!-- PROTOTYPE - NOT FOR PRODUCTION -->
 # Eksik arayüz görselleri
 
-**Durum (26 Aralık 2026):** Sayfa 8, 9 ve 10 çizildi, kesildi ve oyuna yerleşti (`ui/gemini/`). Aşağıdaki liste kayıt için duruyor, şu an eksik görsel yok.
+**Durum (26 Aralık 2026):** Sayfa 8, 9 ve 10 çizildi, kesildi ve oyuna yerleşti (`ui/gemini/`). Aşağıdaki liste kayıt için duruyor, o listede eksik kalmadı.
+
+**27 Aralık 2026:** Üç yeni haritanın sekme simgesi eksik. Aşağıdaki Sayfa 11.
+
+## Sayfa 11: harita simgeleri (3 simge)
+
+Şimdilik odadaki bir eşyanın 3B resmi kullanılıyor. Çizim gelince `bolgeler.js` içindeki `RIK` listesine adı yazılır.
+
+| # | Simge | Nerede | Şu an ne var |
+|---|---|---|---|
+| 1 | Banyo (küvet ve ördek) | Harita sekmesi | Ördeğin 3B resmi |
+| 2 | Çalışma odası (masa lambası ve kitaplar) | Harita sekmesi | Kitapların 3B resmi |
+| 3 | Garaj (takım çantası ve anahtar) | Harita sekmesi | Takım çantasının 3B resmi |
+
+```text
+Create one wide 2048x1024 icon sheet for a cozy cat mobile game. Match the attached sheets exactly: same dark brown outline (#5a2a22), same thickness, same soft cel shading, same warm cream, coral, teal and gold palette.
+Layout: one row of 3 separate icons, evenly spaced, each centered in its own equal cell and filling about 75% of it, wide empty space between them, nothing touching or overlapping.
+Background: flat solid magenta #FF00FF everywhere, no gradient, no shadow on the background, no glow, no frames around the icons, no text, no numbers. Do not use magenta or pink-purple inside the icons.
+Each icon must stay readable at 30 pixels: simple bold shapes, few details.
+Icons, left to right:
+1. small cream bathtub with gold feet, white foam and a yellow rubber duck
+2. teal desk lamp standing next to a stack of three books
+3. red toolbox with a grey wrench leaning on it
+```
 
 Oyunda hâlâ kodla çizilen ya da başka bir şeyin görselini ödünç alan her şey burada.
 Her sayfa için `stil ve düğmeler.jpeg` ve `7. Eksik güç ve yetenek simgeleri.jpeg` dosyalarını Gemini'ye ekle,

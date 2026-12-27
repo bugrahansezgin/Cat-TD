@@ -34,7 +34,7 @@ const kam={y:.5,p:.32,z:1,R:3,t:new T.Vector3(0,1,6),w:new T.Vector3(0,1,6),snap
 /* ---------- sahneyi kur ---------- */
 const temizle=()=>{document.getElementById('toast').style.opacity=0;for(const m of son)S.remove(m);son=[];grup=[];kukla=[];e0=solo=yavru=uyku=hedef=null;plan='';g.inp.x=g.inp.y=0};
 /* r: bölge, m: hava ve tuzaklar, L: düşman gücünü ve kılığını belirleyen bölüm */
-const kur=(r,m={},L=3)=>{temizle();const l=LV[r*10+4],eski=l.m;l.m=m;g.start(r*10+5);l.m=eski;for(const f of g.floors)g.tower.remove(f);g.floors.length=0;if(g.box){S.remove(g.box.m);g.box=null}
+const kur=(r,m={},L=3)=>{temizle();const l=LV[r*E.BOY+3],eski=l.m;l.m=m;g.start(r*E.BOY+4);l.m=eski;for(const f of g.floors)g.tower.remove(f);g.floors.length=0;if(g.box){S.remove(g.box.m);g.box=null}
  G.L=L;G.told=true;G.hiss=0;G.nine=0;G.size=1;G.inv=0;for(const k of ['box','sharp','wet','pow','post','milk','laser','shield'])G.tips[k]=1;sabit();cat.position.set(0,0,4.2);g.tower.visible=cat.visible=true;kam.snap=true};
 /* dalga bitmesin, kedi ve yuva dayansın */
 const sabit=()=>{if(!G.q.length)G.q=[['cuc',{}]];G.next=G.need=G.postT=1e9;G.xp=0;G.hp=G.max;if(!(G.down>0))G.chp=G.cmax;if(!(G.rage>0))G.charge=0;if(!st.savas)G.fish=0};
@@ -81,7 +81,7 @@ let akis=0;const akit=(dt,n,l,R=9)=>{if((akis-=dt)>0||g.foes.length>=n)return;ak
 const kos=(x,z,yet=.4)=>{const dx=x-cat.position.x,dz=z-cat.position.z,l=hyp(dx,dz);if(l<yet){g.inp.x=g.inp.y=0;return true}g.inp.x=dx/l;g.inp.y=dz/l;return false};
 
 /* ---------- haritalar ---------- */
-const haritaKur=()=>{const r=+st.sel.harita,m={};for(const k in st.hava)if(st.hava[k])m[k]={yag:4,ocak:3,camur:4}[k]||1;kur(r,m,r*10+3);sim='harita';Object.assign(kam,{R:10.5,genis:true,p:.86,y:0});kam.w.set(0,.5,.4)};
+const haritaKur=()=>{const r=+st.sel.harita,m={};for(const k in st.hava)if(st.hava[k])m[k]={yag:4,ocak:3,camur:4}[k]||1;kur(r,m,r*E.BOY+3);sim='harita';Object.assign(kam,{R:10.5,genis:true,p:.86,y:0});kam.w.set(0,.5,.4)};
 
 /* ---------- her kare ---------- */
 const cember=(o,dt,v,R=MR,x=0,z=MZ)=>{o.a+=v/R*dt;return[x+Math.sin(o.a)*R,z+Math.cos(o.a)*R-R*0]};
@@ -156,7 +156,7 @@ const govde=()=>{const t=st.tab,s=st.sel[t];
   +(kilikli(s)?sira('Kılık (bölüm)',[0,1,2,3,4,5].map(i=>kucuk('tier',i,(i*5+1)+'-'+(i*5+5),st.tier==i)).join('')):'')+(tacli(s)?sira('Güç',kucuk('el',0,'Normal',!st.el)+kucuk('el',1,'Taçlı',st.el)):''))}
  if(t=='kedi')return `<div class="gl">${kutu('h','Ana kedi',res(g.heroPic()),s=='h')}${KO.map(i=>kutu(i,KIT[i].n,res(g.face3(i)),s==i)).join('')}</div>`+sira('Hareket',(s=='h'?ACT.h:ACT.k).map(([a,n])=>kucuk('act',a,n,st.act==a)).join(''))+(s!='h'&&st.act=='kule'?sira('Yavru seviyesi',[1,2,3].map(i=>kucuk('lv',i,i+'. seviye',st.lv==i)).join('')):'');
  if(t=='guc')return `<div class="gl">${GUC.map(q=>kutu(q.k,q.n,GEM?gi(q.i):'<i class="gh">'+q.n[0]+'</i>',q.k==s)).join('')}</div>`+sira('',kucuk('tekrar',1,'Baştan oynat'));
- if(t=='harita')return `<div class="gl">${E.REG.map((n,r)=>kutu(r,n,GEM?gi(['sofa','stove','daisy'][r]):'<i class="gh">'+(r+1)+'</i>',r==s)).join('')}</div>`+sira('Hava ve tuzaklar',Object.keys(E.MOD).map(k=>kucuk('hava',k,ik(HI[k])+(HAVA[k]||k),st.hava[k])).join(''))+sira('',`<button class="gb" data-ek="harita${s}">Bölüm seçme haritasını aç</button>`);
+ if(t=='harita')return `<div class="gl">${E.REG.map((n,r)=>kutu(r,n,GEM?g.regI(r):'<i class="gh">'+(r+1)+'</i>',r==s)).join('')}</div>`+sira('Hava ve tuzaklar',Object.keys(E.MOD).map(k=>kucuk('hava',k,ik(HI[k])+(HAVA[k]||k),st.hava[k])).join(''))+sira('',`<button class="gb" data-ek="harita${s}">Bölüm seçme haritasını aç</button>`);
  if(t=='kart'){const b=(h,f,a='')=>`<h2>${h}</h2>${a?`<p>${a}</p>`:''}<div id="cards">${POW.map((q,i)=>f(q)?kart(q,i):'').join('')}</div>`;
   return b('Güç kartları',q=>!q.leg&&!q.rare,'Karta dokununca oyundaki seçilmiş hâli görünür.')+b('Nadir kartlar',q=>q.rare&&!q.leg)+b('Efsanevi kartlar',q=>q.leg)
   +`<h2>Yetenek ağacı</h2><div id="cols">${SK.map(([n,a],c)=>`<div class="c${c}"><h2>${n}</h2>${a.map(q=>`<div class="node got"><button class="got" tabindex="-1" aria-hidden="true">${q.i}</button><span class="nm">${q.n}</span><small>${q.d}. ${q.m>1?q.m+' seviye, ':''}${q.c} balık${q.s?', '+q.s+' yıldız':''}</small></div>`).join('')}</div>`).join('')}</div>`
@@ -170,12 +170,12 @@ const govde=()=>{const t=st.tab,s=st.sel[t];
  return `<h2>Sesler</h2><p>Oyunun çaldığı seslerin tamamı. Ses kapalıysa önce aç.</p><div class="ge">${kucuk('sus',1,g.save.mute?'Ses kapalı, aç':'Ses açık',!g.save.mute)}</div><div class="gses">${Object.keys(sfx).map(k=>`<button class="gb" data-ses="${k}">${SESAD[k]||k}</button>`).join('')}</div><p>Menü ve bölüm müziği ilk dokunuştan sonra arkada kendiliğinden çalar.</p>`};
 
 /* ---------- oyunun gerçek ekranları ---------- */
-const EK_=[['harita0','Harita: '+E.REG[0]],['harita1','Harita: '+E.REG[1]],['harita2','Harita: '+E.REG[2]],['yetenek','Yetenekler'],['yavru','Yavrular'],...Object.keys(E.NEW).map(L=>['bolum'+L,L+'. bölüm penceresi']),['tanis','Yeni yavru'],['oyun','Oyun göstergeleri'],['kartsec','Güç seçimi'],['kartleg','Efsanevi seçim'],['bossgel','Boss uyarısı'],['baygin','Baygınlık'],['mola','Mola'],['kazan','Kazandın'],['kaybet','Kaybettin']];
+const EK_=[...E.REG.map((n,r)=>['harita'+r,'Harita: '+n]),['yetenek','Yetenekler'],['yavru','Yavrular'],...Object.keys(E.NEW).map(L=>['bolum'+L,L+'. bölüm penceresi']),['tanis','Yeni yavru'],['oyun','Oyun göstergeleri'],['kartsec','Güç seçimi'],['kartleg','Efsanevi seçim'],['bossgel','Boss uyarısı'],['baygin','Baygınlık'],['kurtar','Yuvayı kurtar'],['mola','Mola'],['kazan','Kazandın'],['kaybet','Kaybettin']];
 const ekranAc=k=>{temizle();ekran=true;document.body.classList.add('ekran');g.tower.visible=cat.visible=true;const n=+k.replace(/\D/g,'')||0,hud=L=>{g.start(L);g.draw(.016,1)};
  if(k.startsWith('harita')){g.reg=n;g.setTab('map')}else if(k=='yetenek')g.setTab('tree');else if(k=='yavru')g.setTab('kit');else if(k.startsWith('bolum')){g.reg=X.regOf(n);g.setTab('map');g.ask(n)}else if(k=='tanis'){g.setTab('map');g.meet(KO[1],()=>galeriye())}
  else if(k=='oyun'){hud(15);G.w=G.W;G.q=[];g.spawn('blend');G.shield=8;G.laser=0;g.usePow('laser');G.sharp=8;G.wet=5;G.charge=1;G.told=true;G.chp=G.cmax*.6}
  else if(k=='kartsec'||k=='kartleg'){hud(6);const l=CFG.legend;CFG.legend=k=='kartleg'?1:0;$('pw').textContent='Dalga 1 bitti.';g.deal(false);CFG.legend=l}
- else if(k=='bossgel'){hud(15);G.w=G.W;g.warnBoss(LV[14].b)}else if(k=='baygin'){hud(3);G.inv=0;G.chp=.1;g.hurtCat(50)}else if(k=='mola'){hud(3);g.show('pause')}
+ else if(k=='bossgel'){hud(15);G.w=G.W;g.warnBoss(LV[14].b)}else if(k=='baygin'){hud(3);G.inv=0;G.chp=.1;g.hurtCat(50)}else if(k=='kurtar'){hud(3);G.safe=0;g.hurtNest(9999)}else if(k=='mola'){hud(3);g.show('pause')}
  else if(k=='kazan'||k=='kaybet'){hud(5);G.w=G.W;G.t=95;G.fish=42;g.finish(k=='kazan')}};
 const $=i=>document.getElementById(i),galeriye=()=>{ekran=false;for(const i of ['lvl','meet','warn'])$(i).hidden=true;document.body.classList.remove('ekran');G.st='play';if(D3.includes(st.tab))ac();ciz()};
 

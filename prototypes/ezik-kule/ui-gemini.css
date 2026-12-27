@@ -137,11 +137,11 @@
 
 /* ---------- 8-10. sayfalardan gelen simgeler ---------- */
 #nav button .gi{width:30px;height:30px;margin:-4px 0 -1px}
-#regs button .gi{width:26px;height:26px;margin-left:-5px}
+#regs button .gi{width:30px;height:30px;object-fit:contain}#regs button.on .gi{margin-left:-5px}#regs .e3{border-radius:9px}
 #cards .ok,#cols .tick{background:none;border:0;box-shadow:none}
 #cards .ok .gi{width:70px;height:70px;filter:drop-shadow(0 0 2px #fff6df) drop-shadow(0 0 2px #fff6df) drop-shadow(0 3px 2px #5a2a2266)}
 #cols .tick .gi{width:34px;height:34px;filter:drop-shadow(0 0 1.5px #fff6df) drop-shadow(0 0 1.5px #fff6df)}
-#two .gi,#rev .gi,#roll .gi{width:30px;height:30px;margin:-6px 8px -8px -4px;vertical-align:middle}
+#two .gi,#rev .gi,#roll .gi,#kure .gi{width:30px;height:30px;margin:-6px 8px -8px -4px;vertical-align:middle}
 #ads .gi{flex:none;width:26px;height:26px;margin:-4px 4px -6px 0}
 /* Çılgın an: ahşap madalyon, güç doldukça içi turuncuyla yükselir, hazır olunca tabela çıkar */
 #rage,#rage.full,#rage.on{width:96px;height:100px;padding:0;background:url(ui/gemini/node.png) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 4px 2px #3a1a1466)}
@@ -156,7 +156,7 @@
 #lvl .hava span{display:flex;align-items:center;gap:9px}#lvl .hava img{width:34px;height:34px;flex:none}
 div#tag b{border:0;background:none;border-image:url(ui/gemini/plate.png) 20 fill / 7px;min-width:42px;line-height:19px;font-size:13px}
 div#tag .we b{background:none}
-@media (max-width:379px){#regs button{padding:0 9px 3px;min-width:0;font-size:15px}}
+@media (max-width:379px){#regs{gap:4px;padding:8px 6px 0}#regs button{padding:0 6px 3px;min-width:46px;font-size:15px}#regs button.on{padding:0 11px 3px}}
 @media (max-width:379px){#top h1{font-size:19px}#top{padding-left:16px;padding-right:14px}}
 #ayarb{width:48px;height:48px;background-image:url(ui/gemini/node.png)}
 @media (max-width:429px){#top h1{white-space:normal;font-size:19px;line-height:1}#top{gap:6px}#purse{gap:4px}}

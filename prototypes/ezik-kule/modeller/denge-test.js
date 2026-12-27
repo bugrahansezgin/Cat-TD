@@ -7,7 +7,7 @@ let toh=1;const rnd0=()=>{toh=(toh+0x6D2B79F5)|0;let t=Math.imul(toh^toh>>>15,1|
 const KULE=['Çift yumak','Telaşlı kule','Seken yumak','Ağır yumak','Keskin göz','Yumak fırtınası'];
 const HEP=Object.fromEntries(g.SK.flatMap(([,a])=>a.map(q=>[q.k,q.m])));
 const git=(c,p)=>{const x=p.x-c.x,z=p.z-c.z,l=Math.hypot(x,z)||1;return[x/l,z/l,l]};
-window.oynaBot=async(L,o={},tohum=1)=>{toh=tohum*7919+L*31;const {G,cat,inp}=g;g.save.sk={...(o.sk&&o.sk!='hep'?o.sk:HEP)};g.save.kl=o.yavru||[3,3,3,3,1,1];g.start(L);const kc=()=>{if(o.kedi===false||o.vurmaz)G.cd=0};kc();if(o.kule)G.td*=o.kule;
+window.oynaBot=async(L,o={},tohum=1)=>{toh=tohum*7919+L*31;const {G,cat,inp}=g;g.save.sk={...(o.sk&&o.sk!='hep'?o.sk:HEP)};g.save.kl=o.yavru||[3,3,3,3,1,1];g.start(L);G.kurt=0;const kc=()=>{if(o.kedi===false||o.vurmaz)G.cd=0};kc();if(o.kule)G.td*=o.kule;
  const wk={};let t=0,n=0,kay=0,bay=0,az=1,t0=performance.now(),kat=0;
  while(t<420&&G.st!='end'){if(performance.now()-t0>40){await new Promise(r=>setTimeout(r,0));t0=performance.now()}
   if(G.st=='pick'){G.lock=0;const b=[...document.querySelectorAll('#cards button:not([disabled])')];if(!b.length)break;const ad=q=>g.PW[+q.dataset.i].n,k=(o.kart!='karisik'&&b.find(q=>KULE.includes(ad(q))))||b[Math.random()*b.length|0];g.choose(+k.dataset.i);kc();continue}

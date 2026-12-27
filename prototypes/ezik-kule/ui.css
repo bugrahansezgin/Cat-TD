@@ -264,6 +264,10 @@
 #regs button.on{background:var(--cream)}
 #regs button:disabled{background:#c9a48f;color:#6b3f33;cursor:default}
 #regs .lk{width:18px;height:18px}
+/* altı harita: seçili olanın adı yazar, ötekiler yalnızca simge; kilitliye küçük kilit biner */
+#regs{gap:5px}#regs button{position:relative;min-width:50px;padding:0 9px 3px;flex:none}#regs button.on{padding:0 14px 3px}
+#regs u{text-decoration:none;white-space:nowrap}#regs button:not(.on) u{display:none}
+#regs button:not(.on) .lk{position:absolute;right:1px;bottom:1px;width:17px;height:17px}#regs button:disabled .gi{filter:grayscale(.75) opacity(.55)}
 #map .door{position:absolute;left:50%;top:4.6%;transform:translateX(-50%);width:112px;text-align:center;font-size:13px;line-height:1.1;font-weight:600;color:var(--ink);cursor:pointer}
 #map .door b{display:block;font-size:20px;font-weight:800}
 .yeni{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;text-align:left;margin:0 0 10px}
